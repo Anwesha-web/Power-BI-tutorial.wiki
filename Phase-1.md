@@ -48,21 +48,21 @@ When Power BI opens:
 
 ## Left Side Icons
 
-1️⃣ **Report View** → Build charts  
-2️⃣ **Data View** → View table data  
+1️⃣ **Report View** → Build charts / dashboard page  
+2️⃣ **Table View** (older name: Data View) → View rows and create columns  
 3️⃣ **Model View** → Relationships between tables  
 
 ---
 
-## Right Side Panels
+## Right Side Panels (Inside Report View)
 
-### Fields Pane
+### Fields / Data Pane
 
-Shows columns and tables
+Shows tables and columns
 
 ### Visualizations Pane
 
-Used for charts
+Used for charts, cards, tables
 
 ### Filters Pane
 
@@ -130,16 +130,16 @@ Data Analysis Expressions
 
 It is the formula language used in Power BI.
 
-Just like Excel uses formulas such as:
+Just like Excel uses:
 
 ```text
 =SUM(A1:A10)
 ```
 
-Power BI uses DAX such as:
+Power BI uses:
 
 ```DAX
-SUM(Sales[Amount])
+SUM(Sheet1[Math])
 ```
 
 ---
@@ -160,10 +160,8 @@ Used for:
 
 # 📌 Where DAX is Used
 
-Mainly in:
-
 1. **Measures** → Dynamic calculations  
-2. **Calculated Columns** → Row-by-row new columns  
+2. **Calculated Columns** → Row-wise new columns  
 3. **Calculated Tables** → New tables
 
 ---
@@ -198,13 +196,13 @@ SUM(Sheet1[Math])
 
 ---
 
-## Equals Sign While Creating
+## Create Formula
 
 ```DAX
 Total Math = SUM(Sheet1[Math])
 ```
 
-Left side = New formula name  
+Left side = Formula Name  
 Right side = Logic
 
 ---
@@ -213,57 +211,35 @@ Right side = Logic
 
 ## SUM
 
-Adds numbers
-
 ```DAX
 SUM(Sheet1[Math])
 ```
 
----
-
 ## AVERAGE
-
-Average value
 
 ```DAX
 AVERAGE(Sheet1[Math])
 ```
 
----
-
 ## COUNT
-
-Counts numeric rows
 
 ```DAX
 COUNT(Sheet1[Math])
 ```
 
----
-
 ## COUNTA
-
-Counts non-blank rows
 
 ```DAX
 COUNTA(Sheet1[Student])
 ```
 
----
-
 ## MAX
-
-Highest number
 
 ```DAX
 MAX(Sheet1[Math])
 ```
 
----
-
 ## MIN
-
-Lowest number
 
 ```DAX
 MIN(Sheet1[Math])
@@ -275,29 +251,21 @@ MIN(Sheet1[Math])
 
 ## Measure
 
-Calculated on demand based on filters.
-
-Example:
+Dynamic result changes with filters.
 
 ```DAX
 Total Math = SUM(Sheet1[Math])
 ```
 
-If slicer changes, result changes.
-
 ---
 
 ## Calculated Column
 
-Created row by row.
-
-Example:
+Stored row by row.
 
 ```DAX
 Total Marks = [Math] + [Science] + [English]
 ```
-
-Stored in table.
 
 ---
 
@@ -309,38 +277,28 @@ Show total students count
 
 ## Steps:
 
-1. Click blank area on report page  
-2. In Visualizations pane click **Card** icon  
-3. Drag **Student** column into card  
+1. Go to **Report View**  
+2. Click blank area on canvas  
+3. In Visualizations pane click **Card** icon  
+4. Drag **Student** column into card  
 
 ## Result:
-
-Shows:
 
 ```text
 5
 ```
 
-(5 students)
-
 ---
 
 # 📈 Step 6: Create Math Marks Bar Chart
 
-## Goal:
-
-Compare math marks
-
 ## Steps:
 
-1. Click blank area  
-2. Select **Clustered Bar Chart**  
-3. Drag **Student** to Axis  
-4. Drag **Math** to Values  
-
-## Result:
-
-Bar chart of student vs math marks
+1. Stay in Report View  
+2. Click blank area  
+3. Select **Clustered Bar Chart**  
+4. Drag **Student** to Axis  
+5. Drag **Math** to Values  
 
 ---
 
@@ -349,9 +307,9 @@ Bar chart of student vs math marks
 ## Steps:
 
 1. Click blank area  
-2. Choose Column Chart  
-3. Drag Student to Axis  
-4. Drag Science to Values  
+2. Choose **Clustered Column Chart**  
+3. Drag **Student** to Axis  
+4. Drag **Science** to Values  
 
 ---
 
@@ -377,8 +335,9 @@ Press Enter
 
 # 📌 Use It in Card
 
-1. Click Card visual  
-2. Drag **Average Math**
+1. Stay in Report View  
+2. Click Card visual  
+3. Drag **Average Math**
 
 ---
 
@@ -388,9 +347,13 @@ Press Enter
 
 Creating row-wise new column.
 
+## Use Modern Version:
+
+Go to **Table View** (older name: Data View)
+
 ## Click:
 
-Data View → New Column
+Table View → New Column
 
 Type:
 
@@ -404,16 +367,22 @@ Press Enter
 
 # 📋 Step 10: Show Topper Table
 
+## Important:
+
+Now go back to **Report View**
+
 ## Steps:
 
-1. Click Table visual  
-2. Drag:
+1. Click **Report View**  
+2. Click blank area  
+3. In Visualizations pane click **Table Visual** (grid icon)  
+4. Drag:
 
 - Student  
 - Total Marks
 
-3. Click Total Marks header  
-4. Sort Descending
+5. Click Total Marks header  
+6. Sort Descending
 
 ## Result:
 
@@ -458,9 +427,7 @@ Drag corners
 
 ## Field
 
-Column name
-
-Examples:
+Column names
 
 ```text
 Student
@@ -472,15 +439,13 @@ Science
 
 ## Visual
 
-Any chart/card/table
+Any chart/card/table shown on dashboard
 
 ---
 
 ## Measure
 
 Calculation using DAX
-
-Example:
 
 ```DAX
 Total Math = SUM(Sheet1[Math])
