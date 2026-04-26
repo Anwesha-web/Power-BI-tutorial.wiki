@@ -1,74 +1,47 @@
 # 🚀 Power BI Phase 2 — Lesson 1  
-# Power Query Basics + Data Cleaning from Scratch
+# Power Query Data Cleaning from scratch
 
 ---
 
 # 📘 What is Power Query?
 
-Power Query is the **data cleaning and transformation engine** inside Power BI.
+Power Query is the **data cleaning + transformation engine** in Power BI.
 
-Think:
+Used to:
 
-```text
-Excel formulas clean after data loads
-Power Query cleans before report loads
-```
-
-It is used to prepare messy raw data into clean analysis-ready tables.
-
----
-
-# 🎯 Why Companies Use Power Query
-
-Raw data usually has:
-
-❌ Blank rows  
-❌ Duplicate records  
-❌ Wrong date formats  
-❌ Extra spaces  
-❌ Mixed upper/lower case  
-❌ Numbers stored as text  
-❌ Multiple files to combine  
-
-Power Query fixes these professionally.
-
----
-
-# 🧠 Why Learn This Before More DAX?
-
-Golden workflow:
-
-```text
-Bad data + good DAX = bad report
-Clean data + simple DAX = strong report
-```
-
----
-
-# 🎯 In This Lesson You Will Learn
-
-✅ Open Power Query Editor  
-✅ Understand panes  
-✅ Remove rows  
+✅ Clean messy files  
 ✅ Remove duplicates  
-✅ Change data type  
-✅ Trim/Clean text  
-✅ Rename columns  
-✅ Close & Apply  
+✅ Fix data types  
+✅ Standardize text  
+✅ Filter bad rows  
+✅ Automate monthly refresh
 
 ---
 
-# 📁 Practice File (Messy Sales Data)
+# 🎯 Why Correct Order Matters
+
+Wrong order can cause:
+
+❌ Errors  
+❌ Wrong rows removed  
+❌ Duplicate issues  
+❌ Type conversion failures
+
+Correct order saves time.
+
+---
+
+# 📁 Practice File
 
 Create Excel file:
 
 | Order ID | Customer Name | Region | Sales | Order Date |
 |---------|---------------|--------|------|-----------|
-| 1001 | Ravi  | East | 1200 | 1/1/26 |
+| 1001 | Ravi  | East | 1200 | 01-01-2026 |
 | 1002 | neha | West | 900 | 01-02-2026 |
 | 1002 | neha | West | 900 | 01-02-2026 |
-| 1003 |  Amit | North | text | 3 Jan 2026 |
-|  | Pooja | South | 1500 | 04/01/2026 |
+| 1003 |  Amit | North | text | 03-01-2026 |
+| null | Pooja | South | 1500 | 04-01-2026 |
 | 1005 | JOHN | East | 1800 | null |
 
 Save as:
@@ -79,11 +52,11 @@ messy_sales.xlsx
 
 ---
 
-# 📥 Step 1: Import File
+# 📥 Step 1: Import to Power Query
 
-1. Open Power BI  
-2. Home → Get Data → Excel  
-3. Choose:
+1. Power BI → Home  
+2. Get Data → Excel  
+3. Select:
 
 ```text
 messy_sales.xlsx
@@ -95,135 +68,49 @@ messy_sales.xlsx
 Transform Data
 ```
 
-(Not Load)
-
 ---
 
-# 📘 Step 2: Power Query Screen Explained
-
-You will see:
-
-## Left Side
-
-Queries list (tables)
-
-## Center
-
-Data preview rows
-
-## Right Side
-
-Applied Steps
-
-## Top Ribbon
-
-Transform tools
-
----
-
-# 📌 Why Applied Steps Matter
-
-Every cleaning action gets recorded.
-
-Example:
+# 🧭 Correct Cleaning Serial Order
 
 ```text
-Source
-Changed Type
-Removed Duplicates
-Renamed Columns
-```
-
-Reusable automation.
-
----
-
-# 🧹 Step 3: Remove Blank Rows
-
-## Example Problem
-
-Blank Order ID row exists.
-
-## Steps
-
-1. Select table  
-2. Home → Remove Rows  
-3. Remove Blank Rows
-
----
-
-# 🧹 Step 4: Remove Duplicate Rows
-
-Duplicate:
-
-```text
-1002 Neha West 900
-```
-
-appears twice.
-
-## Steps
-
-1. Select all columns (Ctrl + A)  
-2. Home → Remove Rows  
-3. Remove Duplicates
-
----
-
-# 🔢 Step 5: Change Data Types
-
-## Problem
-
-Sales may be text.
-
-Date mixed formats.
-
----
-
-## Steps for Sales
-
-1. Click Sales column  
-2. Data Type icon (ABC/123)  
-3. Choose:
-
-```text
-Whole Number
-```
-
-or
-
-```text
-Decimal Number
+1. Promote Headers
+2. Rename Columns
+3. Trim / Clean Text
+4. Set Data Types
+5. Handle Errors
+6. Remove Null Key Rows
+7. Remove Duplicates
+8. Close & Apply
 ```
 
 ---
 
-## Steps for Date
+# 🔹 Step 2: Promote Headers
 
-1. Click Order Date  
-2. Choose:
+If first row became data:
 
 ```text
-Date
+Home / Transform → Use First Row as Headers
 ```
 
 ---
 
-# 📌 If Errors Come
+# 🔹 Step 3: Rename Columns
 
-Use:
+Rename clearly:
 
 ```text
-Replace Errors
+Customer Name → Customer
+Order Date → Date
 ```
-
-or fix source values.
 
 ---
 
-# ✂️ Step 6: Clean Customer Names
+# 🔹 Step 4: Trim / Clean Text
 
-Problems:
+## Why?
+
+Fix:
 
 ```text
 Ravi__
@@ -234,24 +121,19 @@ neha
 
 ---
 
-## Trim Spaces
+## Steps
 
-1. Select Customer Name  
-2. Transform → Format → Trim
+Select **Customer** column:
 
----
-
-## Clean Hidden Characters
-
+```text
+Transform → Format → Trim
 Transform → Format → Clean
+Transform → Format → Capitalize Each Word
+```
 
 ---
 
-## Proper Case (Optional)
-
-Transform → Format → Capitalize Each Word
-
-Result:
+# Result
 
 ```text
 Ravi
@@ -262,129 +144,222 @@ Neha
 
 ---
 
-# 🏷️ Step 7: Rename Columns
+# 🔹 Step 5: Set Data Types
 
-Double click column name.
+| Column | Type |
+|------|------|
+| Order ID | Whole Number |
+| Customer | Text |
+| Region | Text |
+| Sales | Whole Number / Decimal |
+| Date | Date |
 
-Example:
+---
+
+## Steps
+
+Click column → Data Type icon.
+
+---
+
+# 🔹 Step 6: Handle Errors
+
+## Problem
+
+Sales has:
 
 ```text
-Customer Name → Customer
-Order Date → Date
+text
+```
+
+after converting to number = Error
+
+---
+
+## Fix Options
+
+### Best for practice:
+
+Select Sales →
+
+```text
+Replace Errors → null
+```
+
+### Alternative:
+
+```text
+Replace Errors → 0
 ```
 
 ---
 
-# 🔍 Step 8: Filter Null Values
+# 🔹 Step 7: Remove Null Key Rows
 
-Example Date has null.
+# Remove Null Order ID
 
-1. Click filter icon in Date column  
-2. Untick:
+## Steps
+
+Order ID filter ▼
+
+Choose:
 
 ```text
-null
+Remove Empty
+```
+
+or untick null.
+
+---
+
+# Remove Null Date
+
+## Steps
+
+Date filter ▼
+
+Choose:
+
+```text
+Remove Empty
+```
+
+or untick null.
+
+---
+
+# Meaning
+
+Removes incomplete rows like:
+
+```text
+Pooja (null Order ID)
+John (null Date)
 ```
 
 ---
 
-# 💾 Step 9: Close & Apply
+# 🔹 Step 8: Remove Duplicates
 
-After cleaning:
-
-1. Home  
-2. Click:
+Duplicate row:
 
 ```text
-Close & Apply
+1002 Neha West 900
 ```
-
-Power BI loads clean data model.
 
 ---
 
-# 📊 Final Clean Table Should Look Like
+## Steps
+
+1. Select all columns  
+2. Home → Remove Rows  
+3. Remove Duplicates
+
+---
+
+# 🔹 Step 9: Close & Apply
+
+```text
+Home → Close & Apply
+```
+
+Loads clean data into model.
+
+---
+
+# 📊 Expected Final Clean Data
 
 | Order ID | Customer | Region | Sales | Date |
 |---------|----------|--------|------|------|
-| 1001 | Ravi | East | 1200 | valid |
-| 1002 | Neha | West | 900 | valid |
-| 1003 | Amit | North | fixed |
-| 1005 | John | East | 1800 | blank removed/fixed |
+| 1001 | Ravi | East | 1200 | 01-01-2026 |
+| 1002 | Neha | West | 900 | 01-02-2026 |
+| 1003 | Amit | North | null | 03-01-2026 |
+
+(If Sales error replaced with null)
 
 ---
 
-# 🏢 Real Company Example
+# 🏢 Why This Order Is Best
 
-Monthly branch files arrive messy.
+## Clean Text Before Duplicates
 
-Power Query steps saved once.
-
-Next month:
+So:
 
 ```text
-Replace file → Refresh
+neha
+Neha
+NEHA
 ```
 
-Everything auto-cleans.
+becomes same first.
 
-That is why companies love Power Query.
+---
+
+## Set Types Before Filtering Dates
+
+Date logic works properly.
+
+---
+
+## Remove Duplicates Near End
+
+After data is standardized.
 
 ---
 
 # 💼 Interview Questions
 
-## Q: Why use Transform Data instead of Load?
+## Q: Why Power Query over Excel manual cleaning?
 
 ### Answer:
 
-To clean and shape data before loading into report model.
+It records reusable steps and automates future monthly refreshes.
 
 ---
 
-## Q: What are Applied Steps?
+## Q: Why remove duplicates last?
 
 ### Answer:
 
-Recorded transformations that can be refreshed automatically on new data.
+After text cleanup and standardization to catch true duplicates accurately.
 
 ---
 
-## Q: Why remove duplicates?
+## Q: What if number conversion creates errors?
 
 ### Answer:
 
-To avoid inflated totals and wrong reporting.
+Use Replace Errors, fix source values, or remove invalid rows.
 
 ---
 
-# ❌ Common Beginner Mistakes
+# ❌ Common Mistakes
 
-## Loading dirty data first ❌
+## Remove duplicates too early ❌
 
-Clean first.
+May miss duplicates due to casing/spaces.
 
 ---
 
 ## Wrong data types ❌
 
-Dates/numbers break visuals.
+Dates and numbers break later logic.
 
 ---
 
-## Manual Excel cleaning every month ❌
+## Manual monthly cleanup in Excel ❌
 
-Automate in Power Query.
+Use reusable Power Query steps.
 
 ---
 
 # 🧪 Practice Tasks
 
-1. Create messy_sales.xlsx  
-2. Remove duplicates  
-3. Convert Sales to number  
-4. Clean names  
-5. Remove null date rows  
+1. Build messy_sales.xlsx  
+2. Follow exact serial order  
+3. Keep Amit as null Sales  
+4. Remove Pooja + John  
+5. Remove duplicate Neha  
 6. Close & Apply
 
 ---
@@ -392,17 +367,17 @@ Automate in Power Query.
 # 📌 Golden Rule
 
 ```text
-Spend more time cleaning than charting.
-Good reports start with good data.
+Standardize first.
+Validate second.
+Filter bad rows third.
+Deduplicate near the end.
 ```
 
 ---
 
 # 🚀 Next Lesson
 
-# Phase 2 Lesson 2 — Split Columns, Merge Columns, Replace Values, Add Conditional Columns
-
-You’ll learn advanced cleaning used in real jobs.
+# Phase 2 Lesson 2 — Split Columns, Merge Columns, Replace Values, Conditional Columns
 
 Say:
 
