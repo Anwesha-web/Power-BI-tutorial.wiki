@@ -1,5 +1,5 @@
 # 🚀 Power BI Phase 2 — Lesson 7  
-# Custom Columns, Date Columns & Real Business Rules
+# Conditional Columns, Custom Columns, Date Columns & Real Business Rules
 
 ---
 
@@ -16,18 +16,23 @@ Ageing Days
 Month Name
 Risk Flag
 Weekend Indicator
+High / Low Sales Band
+Region Category
 ```
 
-These business logic columns are built in **Power Query** before loading.
+These business logic columns are best created in **Power Query** before loading data.
 
 ---
 
 # 🎯 In This Lesson You Will Learn
 
+✅ Conditional Columns  
 ✅ Custom Columns  
-✅ Date-based Columns  
 ✅ Profit / Margin logic  
-✅ Conditional Flags  
+✅ Date-based Columns  
+✅ IF / ELSE rules  
+✅ Sales categories  
+✅ Risk flags  
 ✅ Real business transformations
 
 ---
@@ -36,12 +41,13 @@ These business logic columns are built in **Power Query** before loading.
 
 Create Excel file:
 
-| Order ID | Customer | Sales | Cost | Order Date | Due Date |
-|---------|----------|------|------|-----------|---------|
-| 1001 | Ravi | 1200 | 800 | 01-01-2026 | 05-01-2026 |
-| 1002 | Neha | 900 | 700 | 02-01-2026 | 03-01-2026 |
-| 1003 | Amit | 1500 | 950 | 03-01-2026 | 10-01-2026 |
-| 1004 | Pooja | 700 | 650 | 04-01-2026 | 06-01-2026 |
+| Order ID | Customer | Region | Sales | Cost | Order Date | Due Date |
+|---------|----------|--------|------|------|-----------|---------|
+| 1001 | Ravi | East | 1200 | 800 | 01-01-2026 | 05-01-2026 |
+| 1002 | Neha | West | 900 | 700 | 02-01-2026 | 03-01-2026 |
+| 1003 | Amit | North | 1500 | 950 | 03-01-2026 | 10-01-2026 |
+| 1004 | Pooja | South | 700 | 650 | 04-01-2026 | 06-01-2026 |
+| 1005 | John | East | 2200 | 1400 | 05-01-2026 | 12-01-2026 |
 
 Save as:
 
@@ -68,7 +74,83 @@ Transform Data
 
 ---
 
-# 🔹 Part 1: Custom Column (Profit)
+# 🔹 Part 1: Conditional Column (Sales Band)
+
+# Goal
+
+```text
+If Sales > 1000 then High else Low
+```
+
+---
+
+# ✅ Steps
+
+1. Add Column tab  
+2. Click:
+
+```text
+Conditional Column
+```
+
+3. New Column Name:
+
+```text
+Sales Band
+```
+
+4. Rule:
+
+| Column | Operator | Value | Output |
+|------|----------|------|-------|
+| Sales | is greater than | 1000 | High |
+
+Else:
+
+```text
+Low
+```
+
+---
+
+# 📊 Result
+
+| Customer | Sales | Sales Band |
+|---------|------|-----------|
+| Ravi | 1200 | High |
+| Pooja | 700 | Low |
+
+---
+
+# 🔹 Part 2: Multi-Level Sales Category
+
+# Goal
+
+```text
+> 1800 = Premium
+> 1000 = Medium
+Else Low
+```
+
+---
+
+# ✅ Steps
+
+Use Conditional Column with multiple clauses.
+
+---
+
+# 📊 Result
+
+| Sales | Category |
+|------|----------|
+| 2200 | Premium |
+| 1500 | Medium |
+| 700 | Low |
+
+---
+
+# 🔹 Part 3: Custom Column (Profit)
 
 # Goal
 
@@ -80,7 +162,7 @@ Profit = Sales - Cost
 
 # ✅ Steps
 
-1. Add Column tab  
+1. Add Column  
 2. Click:
 
 ```text
@@ -99,8 +181,6 @@ Profit
 [Sales] - [Cost]
 ```
 
-5. OK
-
 ---
 
 # 📊 Result
@@ -111,7 +191,7 @@ Profit
 
 ---
 
-# 🔹 Part 2: Margin %
+# 🔹 Part 4: Margin %
 
 # Goal
 
@@ -121,9 +201,7 @@ Profit / Sales
 
 ---
 
-# ✅ Steps
-
-Add another Custom Column:
+# ✅ Add Custom Column
 
 Name:
 
@@ -137,11 +215,19 @@ Formula:
 ([Sales] - [Cost]) / [Sales]
 ```
 
-Then change type to Decimal / Percentage later.
+Then change type to Percentage.
 
 ---
 
-# 🔹 Part 3: Ageing Days
+# 📊 Result
+
+| Profit | Sales | Margin % |
+|-------|------|---------|
+| 400 | 1200 | 33.33% |
+
+---
+
+# 🔹 Part 5: Ageing Days
 
 # Goal
 
@@ -149,9 +235,7 @@ Days between Due Date and Order Date
 
 ---
 
-# ✅ Steps
-
-Add Custom Column:
+# ✅ Add Custom Column
 
 Name:
 
@@ -175,43 +259,31 @@ Duration.Days([Due Date] - [Order Date])
 
 ---
 
-# 🔹 Part 4: Month Name
-
-# Goal
-
-Extract month from Order Date
-
----
-
-# ✅ Steps
-
-1. Select Order Date column  
-2. Add Column → Date → Month → Name of Month
-
----
-
-# Result
-
-```text
-January
-```
-
----
-
-# 🔹 Part 5: Year / Quarter
+# 🔹 Part 6: Month Name / Year / Quarter
 
 ## Steps
 
 Select Order Date →
 
 ```text
+Add Column → Date → Month → Name of Month
 Add Column → Date → Year → Year
 Add Column → Date → Quarter → Quarter Of Year
 ```
 
 ---
 
-# 🔹 Part 6: Risk Flag
+# 📊 Result
+
+```text
+January
+2026
+Q1
+```
+
+---
+
+# 🔹 Part 7: Risk Flag
 
 # Goal
 
@@ -237,7 +309,7 @@ Normal
 
 ---
 
-# 🔹 Part 7: Weekend Flag
+# 🔹 Part 8: Weekend Indicator
 
 # Goal
 
@@ -245,7 +317,7 @@ Identify weekend orders.
 
 ---
 
-# Steps
+# ✅ Steps
 
 Select Order Date →
 
@@ -253,7 +325,43 @@ Select Order Date →
 Add Column → Date → Day → Day Of Week Name
 ```
 
-Then classify Saturday/Sunday if needed.
+Then classify Saturday / Sunday if needed.
+
+---
+
+# 🔹 Part 9: Region Category
+
+# Goal
+
+East = Zone A, Others = Zone B
+
+---
+
+# ✅ Custom Column Formula
+
+```text
+if [Region] = "East" then "Zone A" else "Zone B"
+```
+
+---
+
+# 🔹 Part 10: Combine Text
+
+# Goal
+
+Create:
+
+```text
+Customer - Region
+```
+
+---
+
+# ✅ Formula
+
+```text
+[Customer] & " - " & [Region]
+```
 
 ---
 
@@ -273,25 +381,29 @@ Pending cases older than 7 days
 
 ## Retail
 
-Month trends
+Month trends, premium customers
+
+## Logistics
+
+Weekend orders
 
 ---
 
 # 💼 Interview Questions
 
+## Q: Conditional Column vs Custom Column?
+
+### Answer:
+
+Conditional Column uses menu-based IF rules. Custom Column uses formulas for advanced logic.
+
+---
+
 ## Q: Why create columns in Power Query instead of DAX?
 
 ### Answer:
 
-For row-level static transformations done once during load, improving model simplicity.
-
----
-
-## Q: When use Custom Column?
-
-### Answer:
-
-When logic needs formulas like arithmetic, text combine, durations, business rules.
+For static row-level transformations done during load, simplifying the model.
 
 ---
 
@@ -307,30 +419,33 @@ Used for SLA tracking, overdue tasks, pending cases, receivables.
 
 ## Date columns not converted to Date type ❌
 
-Then date formulas fail.
+Date formulas fail.
 
 ---
 
 ## Divide by zero ignored ❌
 
-Check Sales values before Margin %.
+Check Sales before Margin %.
 
 ---
 
 ## Using DAX for everything ❌
 
-Simple row logic often better in Power Query.
+Simple row logic is often better in Power Query.
 
 ---
 
 # 🧪 Practice Tasks
 
-1. Add Profit  
-2. Add Margin %  
-3. Add Ageing Days  
-4. Add Month Name  
-5. Add Risk Flag  
-6. Load report
+1. Add Sales Band  
+2. Add Sales Category  
+3. Add Profit  
+4. Add Margin %  
+5. Add Ageing Days  
+6. Add Month Name  
+7. Add Risk Flag  
+8. Add Region Category  
+9. Load report
 
 ---
 
@@ -345,18 +460,10 @@ Use DAX for dynamic report calculations.
 
 # 🚀 Next Lesson
 
-# Phase 3 — Data Modeling in Power BI
-
-You’ll learn:
-
-✅ Relationships  
-✅ Star Schema  
-✅ Fact vs Dimension  
-✅ One-to-many joins  
-✅ Why models break
+# Phase 2 Lesson 8 — Errors, Replace Errors, Data Types & Final Cleanup Tricks
 
 Say:
 
 ```text
-Start Phase 3
+Next Lesson
 ```
