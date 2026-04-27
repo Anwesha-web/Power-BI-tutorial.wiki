@@ -191,4 +191,127 @@ becomes:
 
 ---
 
-# 🔹 Part 4: Why
+# 🔹 Part 4: Why Index Column is Useful
+
+Used for:
+
+✅ Unique row IDs  
+✅ Preserve original order  
+✅ Sorting after transformations  
+✅ Merge back later  
+✅ Duplicate handling
+
+---
+
+# 🏢 Real Company Examples
+
+## Bank Statement Rows
+
+Need serial numbers before cleanup.
+
+## Sales Files
+
+Region appears once, blank below rows.
+
+Use Fill Down.
+
+## HR Files
+
+Manager name at bottom only.
+
+Use Fill Up.
+
+---
+
+# 🔹 Part 5: Running Serial Logic
+
+After sorting/filtering, create new row numbers.
+
+## Steps
+
+1. Remove old index if needed  
+2. Add Column → Index Column → From 1
+
+---
+
+# 💼 Interview Questions
+
+## Q: Why use Fill Down?
+
+### Answer:
+
+To populate missing repeated category values from previous rows.
+
+---
+
+## Q: Why add Index Column?
+
+### Answer:
+
+To create row identifiers and maintain row order during transformations.
+
+---
+
+## Q: Fill Down vs Fill Up?
+
+### Answer:
+
+Fill Down copies previous value downward. Fill Up copies next value upward.
+
+---
+
+# ❌ Common Beginner Mistakes
+
+## Filling wrong column ❌
+
+Select only target column.
+
+---
+
+## Adding index too early ❌
+
+Sometimes add after filtering/removing rows.
+
+---
+
+## Confusing blanks with real null cleanup ❌
+
+Check whether blanks should be filled or removed.
+
+---
+
+# 🧪 Practice Tasks
+
+1. Import filldown_data.xlsx  
+2. Add Index from 1  
+3. Fill Down Region  
+4. Duplicate Region column and test Fill Up  
+5. Sort by Index
+
+---
+
+# 📌 Golden Rule
+
+```text
+Messy grouped Excel files become clean tables with Fill Down + Index.
+```
+
+---
+
+# 🚀 Next Lesson
+
+# Phase 2 Lesson 7 — Conditional Columns, Custom Columns & Smart Logic
+
+You’ll learn:
+
+✅ IF conditions  
+✅ Sales bands  
+✅ Text logic  
+✅ Date logic  
+✅ Real business rules
+
+Say:
+
+```text
+Next Lesson
+```
