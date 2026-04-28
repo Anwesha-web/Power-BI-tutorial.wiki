@@ -388,3 +388,6 @@ I gathered reporting requirements, clarified KPI definitions, shared dashboards,
 # Strong Closing Line
 
 My role was not just preparing reports, but converting banking operational data into meaningful business insights, automation, and performance improvements for RBC leadership teams.
+
+Real work experience 
+https://chatgpt.com/share/69f0d389-41b0-8322-8e8a-b12ec679da91
