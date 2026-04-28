@@ -197,6 +197,45 @@ Now lowest sales gets Rank 1.
 
 ---
 
+# 🔹 Part 5.1: Product Ranking Example
+
+## Data
+
+| Product | Sales |
+|--------|------|
+| Laptop | 5000 |
+| Mouse | 2200 |
+| Keyboard | 2200 |
+| Monitor | 1800 |
+
+---
+
+## Formula
+
+```DAX
+Product Rank =
+RANKX(
+    ALL(Products[Product Name]),
+    [Total Sales],
+    ,
+    DESC,
+    Dense
+)
+```
+
+---
+
+## Result
+
+| Product | Sales | Rank |
+|--------|------|-----|
+| Laptop | 5000 | 1 |
+| Mouse | 2200 | 2 |
+| Keyboard | 2200 | 2 |
+| Monitor | 1800 | 3 |
+
+---
+
 # 🔹 Part 6: How to Create in Power BI
 
 ## Steps
