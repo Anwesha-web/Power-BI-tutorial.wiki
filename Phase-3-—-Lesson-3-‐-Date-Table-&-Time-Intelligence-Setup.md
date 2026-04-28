@@ -47,6 +47,19 @@ Example:
 
 # 🏢 Why Companies Use It
 
+We are building a calendar brain for Power BI.
+Instead of random sales dates, we give Power BI a full calendar.
+Why?
+Because business asks:
+
+```text
+This month sales?
+Last month sales?
+YTD sales?
+Quarterly sales?
+Sales in March?
+```
+
 A company may have no sales on Sunday.
 
 If you use Sales table dates only:
