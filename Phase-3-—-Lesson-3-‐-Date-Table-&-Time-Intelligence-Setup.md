@@ -49,7 +49,9 @@ Example:
 
 We are building a calendar brain for Power BI.
 Instead of random sales dates, we give Power BI a full calendar.
+
 Why?
+
 Because business asks:
 
 ```text
