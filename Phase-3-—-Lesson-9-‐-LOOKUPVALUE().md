@@ -179,6 +179,139 @@ LOOKUPVALUE(
 )
 ```
 
+# 🔹 LOOKUPVALUE() Multiple Conditions Example
+
+---
+
+# 📘 Why Multiple Conditions?
+
+Sometimes one key is not enough.
+
+Example:
+
+```text
+Same Product sold in different Regions
+Same Employee in different Years
+Same Customer in different Accounts
+```
+
+So we match using **2 or more conditions**.
+
+---
+
+# 📊 Example Table: Price Master
+
+| Product ID | Region | Price |
+|-----------|-------|------|
+| P01 | East | 1200 |
+| P01 | West | 1250 |
+| P02 | East | 300 |
+| P02 | West | 320 |
+
+---
+
+# 📊 Sales Table
+
+| Order ID | Product ID | Region |
+|---------|-----------|-------|
+| 1001 | P01 | East |
+| 1002 | P01 | West |
+| 1003 | P02 | East |
+
+---
+
+# 🎯 Goal
+
+Bring correct price into Sales table.
+
+---
+
+# 📌 Formula
+
+```DAX
+Price =
+LOOKUPVALUE(
+    PriceMaster[Price],
+    PriceMaster[Product ID], Sales[Product ID],
+    PriceMaster[Region], Sales[Region]
+)
+```
+
+---
+
+# 📘 Meaning
+
+Find row where:
+
+```text
+Product ID matches
+AND
+Region matches
+```
+
+Then return:
+
+```text
+Price
+```
+
+---
+
+# 📊 Result
+
+| Order ID | Product ID | Region | Price |
+|---------|-----------|-------|------|
+| 1001 | P01 | East | 1200 |
+| 1002 | P01 | West | 1250 |
+| 1003 | P02 | East | 300 |
+
+---
+
+# 🔹 Another Example: Employee Bonus
+
+## Bonus Table
+
+| Emp ID | Year | Bonus |
+|------|------|------|
+| E01 | 2025 | 10000 |
+| E01 | 2026 | 15000 |
+| E02 | 2026 | 12000 |
+
+---
+
+## Formula
+
+```DAX
+Bonus =
+LOOKUPVALUE(
+    BonusTable[Bonus],
+    BonusTable[Emp ID], Employees[Emp ID],
+    BonusTable[Year], Employees[Year]
+)
+```
+
+---
+
+# 📌 Golden Rule
+
+```text
+One key not enough?
+Add more search_column, search_value pairs.
+```
+
+---
+
+# 📌 Syntax Pattern
+
+```DAX
+LOOKUPVALUE(
+    result_column,
+    key1, value1,
+    key2, value2,
+    key3, value3
+)
+```
+
 Use when one key is not enough.
 
 ---
