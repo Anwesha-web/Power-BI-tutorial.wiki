@@ -239,4 +239,73 @@ Creates clutter.
 
 ---
 
-##
+## Different slicer styles ❌
+
+Keep consistent.
+
+---
+
+## Hidden filters only in pane ❌
+
+Expose key slicers on page.
+
+---
+
+## No reset option ❌
+
+Users get stuck.
+
+---
+
+# 🔹 Part 10: Interview Questions
+
+## Q: What makes good slicer design?
+
+Relevant filters, clean placement, consistent formatting.
+
+---
+
+## Q: Why use bookmarks?
+
+For reset states and navigation experiences.
+
+---
+
+# 🧪 Practice Tasks
+
+Build page with:
+
+```text
+Year slicer
+Region slicer
+Category dropdown
+Reset button
+2 navigation buttons
+```
+
+---
+
+# 📌 Golden Rule
+
+```text
+Good dashboard shows data.
+Great dashboard guides user.
+```
+
+---
+
+# 🚀 Next Lesson
+
+# Phase 5 Lesson 4 — Drill Through, Tooltips & Interactive UX
+
+You’ll learn:
+
+✅ Click region → detailed page  
+✅ Hover insights  
+✅ Professional interactivity
+
+Say:
+
+```text
+Next Lesson
+```
