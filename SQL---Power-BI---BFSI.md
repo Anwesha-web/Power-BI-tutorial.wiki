@@ -4,7 +4,7 @@
 
 ### Answer
 
-I am a Data Analyst focused on SQL, Power BI, business analytics, and BFSI domain analytics. I enjoy solving business problems using data investigation, trend analysis, KPI tracking, and dashboard storytelling. My strengths include writing analytical SQL queries, performing RCA (Root Cause Analysis), building interactive Power BI dashboards, and translating raw data into business insights.
+I am a Data Analyst focused on SQL queries, Power BI dashboards, DAX, business analytics, and BFSI domain analytics. I mostly work on business problems including data investigation, trend analysis, KPI tracking, and dashboard storytelling. My strengths include writing analytical SQL queries, performing RCA (Root Cause Analysis), building interactive Power BI dashboards, and translating raw data into business insights.
 
 I have worked on scenarios like customer churn analysis, revenue trend analysis, fraud monitoring, funnel analysis, retention analysis, SLA monitoring, and operational KPI reporting. I particularly enjoy identifying why business metrics changed and presenting findings in a clear decision-making format.
 
