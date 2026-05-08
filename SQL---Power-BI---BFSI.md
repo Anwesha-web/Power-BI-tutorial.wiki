@@ -721,6 +721,94 @@ GROUP BY product;
 👉 Insight:
 High sales ≠ high profit → margin analysis is key.
 
+28.c.High returns in a product — how to investigate?
+
+👉 Answer
+
+Check product quality issues
+Region-specific problems
+Supplier defects
+
+👉 SQL:
+
+SELECT product, region, COUNT(*) AS returns
+FROM returns
+GROUP BY product, region;
+
+👉 Insight:
+If one region spikes → logistics issue
+If all regions → product defect
+
+# 28.d.Loan defaults increasing — what analysis?
+
+👉 Answer
+
+Segment customers by risk
+Check income, credit score
+Analyze loan type
+
+👉 SQL:
+
+SELECT loan_type, AVG(default_flag)
+FROM loans
+GROUP BY loan_type;
+
+👉 Insight:
+Helps bank reduce risk exposure.
+
+# 28.e Inventory stockouts happening — why?
+
+👉 Answer
+
+Poor demand forecasting
+Supply chain delays
+High demand spikes
+
+👉 SQL:
+
+SELECT product, SUM(stock_out_flag)
+FROM inventory
+GROUP BY product;
+
+👉 Insight:
+Direct revenue loss if not fixed.
+
+# 28.f. Branch performance declining — how to diagnose?
+
+👉 Answer
+
+Compare KPIs across branches
+Identify low-performing metrics
+
+👉 SQL:
+
+SELECT branch, SUM(revenue)
+FROM transactions
+GROUP BY branch;
+
+👉 Drill Down:
+
+Transactions
+Customer activity
+Loan approvals
+
+# 28.g. Delivery delays increasing — what to check?
+
+👉 Answer
+
+Logistics partner performance
+Warehouse delays
+Region issues
+
+👉 SQL:
+
+SELECT region, AVG(delivery_time)
+FROM deliveries
+GROUP BY region;
+
+👉 Insight:
+Delay → customer dissatisfaction → churn risk.
+
 # 29. Dashboard Is Slow — How Would You Optimize?
 
 ### Answer
