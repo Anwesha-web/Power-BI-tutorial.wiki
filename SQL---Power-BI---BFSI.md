@@ -265,14 +265,10 @@ Measures drop-offs in:
 ### Query
 
 ```sql
-SELECT account_id,
-       COUNT(*) AS txn_count,
-       SUM(amount) AS total_amount
+SELECT *
 FROM transactions
-WHERE transaction_time >= CURRENT_TIMESTAMP - INTERVAL '1 hour'
-GROUP BY account_id
-HAVING COUNT(*) > 20
-   OR SUM(amount) > 500000;
+WHERE amount > (SELECT AVG(amount) + 3 * STDDEV(amount) FROM transactions)
+   OR amount < (SELECT AVG(amount) - 3 * STDDEV(amount) FROM transactions);
 ```
 
 ### Why it matters
@@ -344,7 +340,8 @@ A bank's transaction success rate suddenly dropped. How would you investigate?
 I would:
 
 1. Compare current vs previous transaction success rate.
-2. Identify affected regions/channels.
+2. Identify affected time/regions/product-category/channels/merchant-category.
+"I will break revenue by active customers, average order/transaction value and drill down into time, region, product-category/channels/merchant-category and customer segments, identify anomalies, trend analysis, funnel analysis and then drill down into contributing factors using SQL and visualize in Power BI."
 3. Check server downtime logs.
 4. Analyze payment gateway failures.
 5. Investigate time-based spikes.
