@@ -809,13 +809,43 @@ GROUP BY region;
 👉 Insight:
 Delay → customer dissatisfaction → churn risk.
 
+# 28.h. DASHBOARD SHOWING WRONG DATA
+🎯 Main Answer
+
+“If a stakeholder says data is wrong:
+
+1. I first reproduce the issue
+2. Then I validate data at each stage:
+    Source (SQL tables)
+    Transformation logic
+    Power BI layer
+3. I check for:
+    Wrong joins
+    Filter issues
+    Data refresh problems
+Once identified, I fix and clearly communicate the root cause”
+🔥 Cross-Questions
+
+👉 Q: How do you prove your data is correct?
+“I reconcile dashboard numbers with source SQL queries and share both with stakeholders.”
+
+👉 Q: What if stakeholder still disagrees?
+“I walk them through logic step-by-step with data and align on definitions.”
+
+#28.h. DATA SOURCE TO DASHBOARD (END-TO-END FLOW)
+🎯 Main Answer
+
+“Data flows like this:
+
+Source systems → SQL database → ETL/transformations → Power BI → Dashboard
+
 # 29. Dashboard Is Slow — How Would You Optimize?
 
 ### Answer
 
 I would:
 
-* Remove unnecessary visuals
+* Remove unnecessary columns/visuals
 * Use star schema
 * Reduce cardinality
 * Avoid heavy calculated columns
