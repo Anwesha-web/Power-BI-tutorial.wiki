@@ -4,9 +4,9 @@
 
 ### Answer
 
-I am a Data Analyst focused on SQL queries, Power BI dashboards, DAX, business analytics, and BFSI domain analytics. I mostly work on business problems including data investigation, trend analysis, KPI tracking, and dashboard storytelling. My strengths include writing analytical SQL queries, performing RCA (Root Cause Analysis), building interactive Power BI dashboards, and translating raw data into business insights.
+I am a Data Analyst focused on SQL queries, Power BI dashboards, DAX, business analytics, and BFSI domain analytics. I mostly work on business problems including data investigation, trend analysis, KPI tracking, and dashboard storytelling. My strengths include writing analytical SQL queries, performing RCA (Root Cause Analysis), building interactive Power BI dashboards, and translating analytical data into business insights.
 
-I have worked on scenarios like customer churn analysis, revenue trend analysis, fraud monitoring, funnel analysis, retention analysis, SLA monitoring, and operational KPI reporting. I particularly enjoy identifying why business metrics changed and presenting findings in a clear decision-making format.
+I have worked on scenarios like customer churn analysis, revenue trend analysis, risk analysis, loan portfolio performace, fraud monitoring, funnel analysis, retention analysis, SLA monitoring, and operational KPI reporting. I particularly enjoy identifying why business metrics changed and presenting findings in a clear decision-making format.
 
 ---
 
@@ -166,6 +166,20 @@ Used to identify inactive customers.
 # 7. Top 10% Customers by Revenue
 
 ### Query
+
+```sql
+SELECT *
+FROM (
+SELECT 
+customer_id,
+SUM(loan_amount) total_loan,
+NTILE(10) OVER(ORDER BY SUM(loan_amount) DESC) segment
+FROM loans
+GROUP BY customer_id
+) t
+WHERE segment = 1;
+```
+Or
 
 ```sql
 WITH customer_revenue AS (
