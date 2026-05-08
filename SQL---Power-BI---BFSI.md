@@ -182,17 +182,14 @@ WHERE segment = 1;
 Or
 
 ```sql
-WITH customer_revenue AS (
+WITH ranked_customers AS (
     SELECT customer_id,
-           SUM(amount) AS total_revenue
+           SUM(amount) AS total_revenue,
+           NTILE(10) OVER(ORDER BY total_revenue DESC) AS revenue_bucket
     FROM transactions
     GROUP BY customer_id
 ),
-ranked_customers AS (
-    SELECT *,
-           NTILE(10) OVER(ORDER BY total_revenue DESC) AS revenue_bucket
-    FROM customer_revenue
-)
+
 SELECT *
 FROM ranked_customers
 WHERE revenue_bucket = 1;
