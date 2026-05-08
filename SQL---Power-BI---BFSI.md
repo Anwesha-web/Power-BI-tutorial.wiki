@@ -686,7 +686,7 @@ Churn analysis identifies customers likely to leave.
 
 # SECTION 4 — SCENARIO-BASED INTERVIEW QUESTIONS
 
-# 28. Revenue Suddenly Dropped — What Would You Do?
+# 28.a. Revenue Suddenly Dropped — What Would You Do?
 
 ### Answer Structure
 
@@ -699,6 +699,27 @@ Churn analysis identifies customers likely to leave.
 7. Recommend corrective actions.
 
 ---
+# 28.b. Sales increased but profit decreased — why?
+
+👉 Strong Answer (Structured Thinking)
+If sales increase but profit drops, it usually means
+
+Discounts increased
+Cost of goods increased
+Product mix shifted to low-margin items
+
+👉 SQL Example:
+
+SELECT 
+    product,
+    SUM(revenue) AS sales,
+    SUM(cost) AS cost,
+    SUM(revenue - cost) AS profit
+FROM sales
+GROUP BY product;
+
+👉 Insight:
+High sales ≠ high profit → margin analysis is key.
 
 # 29. Dashboard Is Slow — How Would You Optimize?
 
