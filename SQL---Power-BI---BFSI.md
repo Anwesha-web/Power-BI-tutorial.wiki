@@ -592,6 +592,8 @@ Used for:
 
 # 24. What is Cross-Sell Ratio?
 
+Cross-Sell Ratio measures how effectively a company sells additional products/services to existing customers.
+
 ### Query
 
 ```sql
