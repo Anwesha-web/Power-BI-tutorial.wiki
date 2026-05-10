@@ -1459,7 +1459,7 @@ Most important DAX function.
 
 | Filter Context                 | Row Context                |
 | ------------------------------ | -------------------------- |
-| Filters applied to calculation | Current row processing     |
+| Based on filters/visuals       | Row-wise calculation      |
 | Used in measures               | Used in calculated columns |
 
 ### Example
