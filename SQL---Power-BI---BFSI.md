@@ -388,7 +388,7 @@ Main Components:
 
 | Calculated Column     | Measure                |
 | --------------------- | ---------------------- |
-| Stored physically     | Calculated dynamically |
+| Stored physically     | Calculated dynamically at query time |
 | Row-level calculation | Aggregated calculation |
 | Uses memory           | Optimized              |
 
