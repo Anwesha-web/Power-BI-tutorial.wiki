@@ -21,6 +21,66 @@
 * Aggregations
 * Query folding
 
+## 1. What is Power BI Architecture?
+
+### Answer
+Power BI architecture consists of multiple components working together for data ingestion, transformation, modeling, visualization, sharing, and governance.
+
+## Main Components
+
+### 1. Power BI Desktop
+Used for:
+- Data import
+- Power Query transformations
+- Data modeling
+- DAX calculations
+- Report development
+
+### 2. Power BI Service (Cloud)
+Used for:
+- Publishing reports
+- Dashboard sharing
+- Scheduling refresh
+- Security management
+- Workspace collaboration
+
+### 3. Power BI Gateway
+Connects on-premise data sources to Power BI Service.
+
+Types:
+- Personal Gateway
+- Enterprise Gateway
+
+### 4. Data Sources
+Examples:
+- SQL Server
+- Oracle
+- Snowflake
+- Excel
+- SAP
+- APIs
+- Azure
+
+### 5. Power Query Engine
+ETL layer.
+
+Performs:
+- Cleansing
+- Merge
+- Append
+- Filtering
+- Transformation
+
+### 6. VertiPaq Engine
+- In-memory compression engine
+- Stores imported data efficiently
+- Enables fast query performance
+
+### 7. DAX Engine
+Handles calculations and business logic.
+
+---
+
 ---
 
 # SECTION 2- SQL
