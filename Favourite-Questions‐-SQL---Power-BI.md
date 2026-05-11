@@ -376,4 +376,18 @@ Filtering happens in SQL itself.
 
 ---
 
+## 12. What is Aggregation in Power BI?
+
+### Answer
+Aggregation tables store summarized data.
+
+### Example
+Instead of querying 500M rows:
+Use monthly summarized table.
+
+### Benefits
+- Faster queries
+- Better performance
+
+
 # SECTION 2- SQL
