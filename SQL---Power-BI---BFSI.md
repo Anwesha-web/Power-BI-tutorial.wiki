@@ -1621,13 +1621,13 @@ Optimization techniques:
 
 Best practices:
 
-* Keep layout clean
-* Prioritize KPIs at top
-* Use consistent formatting
-* Avoid overcrowding
-* Focus on storytelling
-* Use drill-throughs
-* Use proper filters/slicers
+- Keep layout clean
+- Prioritize KPIs at top
+- Minimal visuals
+- Clear hierarchy
+- Business-focused metrics
+- Consistent colors
+- Proper drill-through
 
 ---
 
