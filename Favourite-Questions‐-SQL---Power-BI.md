@@ -1,21 +1,21 @@
 ## 1. How Do You Optimize Power BI Performance?
 
 ### Techniques
-* Data Model Optimization
+**Data Model Optimization**
 * Use star schema
 * Remove unused columns
 * Reduce cardinality
 
-* Optimize DAX
+** Optimize DAX**
 * Prefer measures instead of calculated columns
 * Use variables in DAX
 
-* Report Optimization
+**Report Optimization**
 * Reduce visuals
 * Avoid heavy slicers
 * Disable unnecessary interactions
 
-* Refresh Optimization
+**Refresh Optimization**
 * Incremental refresh
 * Aggregations
 * Query folding
