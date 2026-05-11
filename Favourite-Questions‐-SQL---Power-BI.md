@@ -21,7 +21,7 @@
 * Aggregations
 * Query folding
 
-## 1. What is Power BI Architecture?
+## 2. What is Power BI Architecture?
 
 ### Answer
 Power BI architecture consists of multiple components working together for data ingestion, transformation, modeling, visualization, sharing, and governance.
@@ -80,6 +80,29 @@ Performs:
 Handles calculations and business logic.
 
 ---
+
+## 3. Difference Between SUM and SUMX
+
+| SUM | SUMX |
+|---|---|
+| Aggregates single column | Iterates row by row |
+| Faster | Flexible but slower |
+
+## SUM Example
+```DAX
+SUM(Sales[Amount])
+```
+
+## SUMX Example
+```DAX
+SUMX(
+    Sales,
+    Sales[Qty] * Sales[Price]
+)
+```
+
+---
+
 
 ---
 
