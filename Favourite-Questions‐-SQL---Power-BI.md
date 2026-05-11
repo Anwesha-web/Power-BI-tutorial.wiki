@@ -121,7 +121,7 @@ Removes all filters except specified columns.
 ```DAX
 Category Total Sales =
 CALCULATE(
-    SUM(Sales[SalesAmount]),
+    SUM(Sales[Amount]),
     ALLEXCEPT(Sales, Sales[Category])
 )
 ```
