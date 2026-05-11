@@ -389,5 +389,15 @@ Use monthly summarized table.
 - Faster queries
 - Better performance
 
+## 13. Difference Between Dashboard and Report
+
+| Dashboard | Report |
+|---|---|
+| Single page | Multi-page |
+| Created in Service | Created in Desktop |
+| High-level summary | Detailed analysis |
+
+---
+
 
 # SECTION 2- SQL
