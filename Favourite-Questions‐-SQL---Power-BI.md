@@ -1,3 +1,4 @@
+#SECTION 1- Power Query
 ## 1. How Do You Optimize Power BI Performance?
 
 ### Techniques
@@ -21,3 +22,5 @@
 * Query folding
 
 ---
+
+SECTION 2- SQL
