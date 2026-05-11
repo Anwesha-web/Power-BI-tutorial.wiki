@@ -198,6 +198,16 @@ HAVING COUNT(*) > 1;
 ## Q15. Remove duplicate records
 
 ```sql
+DELETE FROM customers
+WHERE id NOT IN (
+    SELECT MIN(id)
+    FROM customers
+    GROUP BY email
+);
+```
+or
+
+```sql
 WITH cte AS (
     SELECT *,
            ROW_NUMBER() OVER (
