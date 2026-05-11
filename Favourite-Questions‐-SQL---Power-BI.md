@@ -259,8 +259,22 @@ TOTALYTD(
 ```
 
 ### DATESMTD
+```DAX
+MTD Sales =
+CALCULATE(
+    SUM(Sales[SalesAmount]),
+    DATESMTD(Sales[Date])
+)
+```
 
 ### DATESQTD
+```DAX
+QTD Sales =
+CALCULATE(
+    SUM(Sales[SalesAmount]),
+    DATESQTD(Sales[Date])
+)
+```
 
 ---
 
