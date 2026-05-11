@@ -1,4 +1,4 @@
-## How Do You Optimize Power BI Performance?
+## 1. How Do You Optimize Power BI Performance?
 
 ### Techniques
 * Star schema
