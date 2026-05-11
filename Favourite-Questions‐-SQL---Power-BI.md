@@ -103,6 +103,34 @@ SUMX(
 
 ---
 
+## 4. Explain ALL(), ALLEXCEPT(), and REMOVEFILTERS()
+
+## ALL()
+Removes filters.
+
+```DAX
+Total Sales All =
+CALCULATE(
+    SUM(Sales[Amount]),
+    ALL(Sales)
+)
+```
+
+## ALLEXCEPT()
+Removes all filters except specified columns.
+```DAX
+Category Total Sales =
+CALCULATE(
+    SUM(Sales[SalesAmount]),
+    ALLEXCEPT(Sales, Sales[Category])
+)
+```
+
+## REMOVEFILTERS()
+Modern alternative to `ALL`.
+
+---
+
 
 ---
 
