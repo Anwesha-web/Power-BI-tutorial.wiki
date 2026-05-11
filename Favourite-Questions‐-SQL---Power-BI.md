@@ -310,4 +310,66 @@ Incremental refresh refreshes only new/changed data instead of full dataset.
 
 ---
 
+## 8. What Are Common DAX Optimization Techniques?
+
+## Techniques
+- Use variables
+- Use Measures
+- Avoid FILTER inside CALCULATE unnecessarily
+- Reduce iterators
+- Use SUM instead of SUMX when possible
+- Minimize calculated columns
+
+---
+
+## 9. How Do You Troubleshoot Slow Reports?
+
+## Process
+- Performance Analyzer
+- Check visuals
+- Analyze DAX queries
+- Optimize relationships
+- Reduce cardinality
+- Check DirectQuery bottlenecks
+- Aggregation review
+- Slow source queries
+
+---
+
+## 10. What is Query Folding?
+
+### Answer
+Power BI sends your transformation steps back to the original data source (SQL Server, Oracle, Snowflake, etc.) instead of doing the work inside Power BI itself.
+
+So instead of:
+
+'Database → Full Data → Power BI does filtering/sorting'
+
+It becomes:
+
+'Database does filtering/sorting → Only required data comes to Power BI'
+
+
+### Example
+```SQL
+SELECT * FROM Sales WHERE Region='West'
+```
+
+Filtering happens in SQL itself.
+
+## Benefits
+- Faster refresh
+- Lower memory usage
+
+---
+
+## 11. What Breaks Query Folding?
+
+- Adding index columns
+- Certain custom functions
+- Complex transformations
+- Merging incompatible sources
+
+---
+
 # SECTION 2- SQL
