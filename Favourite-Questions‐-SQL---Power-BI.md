@@ -131,7 +131,7 @@ Modern alternative to `ALL`.
 
 ---
 
-# 10. Explain Time Intelligence Functions
+## 5. Explain Time Intelligence Functions
 
 ### PARALLELPERIOD
 ```DAX
@@ -277,6 +277,35 @@ CALCULATE(
 ```
 
 ---
+
+## 6. What is Context Transition?
+
+## Answer
+When `CALCULATE` converts row context into filter context.
+
+## Example
+```DAX
+CALCULATE(SUM(Sales[Amount]))
+```
+
+Inside iterators/context rows.
+
+---
+
+## 7. What is Incremental Refresh?
+
+## Answer
+Incremental refresh refreshes only new/changed data instead of full dataset.
+
+## Benefits
+- Faster refresh
+- Reduced resource usage
+- Large dataset optimization
+
+## Requirements
+- RangeStart parameter
+- RangeEnd parameter
+- Date filtering
 
 
 ---
