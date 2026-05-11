@@ -349,7 +349,9 @@ Database → Full Data → Power BI does filtering/sorting
 
 It becomes:
 
-'Database does filtering/sorting → Only required data comes to Power BI'
+```
+Database does filtering/sorting → Only required data comes to Power BI
+```
 
 
 ### Example
