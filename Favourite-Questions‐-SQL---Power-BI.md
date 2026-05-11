@@ -1,4 +1,4 @@
-#SECTION 1- Power Query
+# SECTION 1- Power Query
 ## 1. How Do You Optimize Power BI Performance?
 
 ### Techniques
@@ -23,4 +23,4 @@
 
 ---
 
-SECTION 2- SQL
+# SECTION 2- SQL
