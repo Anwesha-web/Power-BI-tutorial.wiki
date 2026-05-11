@@ -131,6 +131,48 @@ Modern alternative to `ALL`.
 
 ---
 
+# 10. Explain Time Intelligence Functions
+
+### PARALLELPERIOD
+
+### SAMEPERIODLASTYEAR
+```DAX
+Sales LY =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR(Date[Date])
+)
+```
+
+### DATEADD
+Shifts dates dynamically.
+```DAX
+Previous Month Sales =
+CALCULATE(
+    SUM(Sales[Amount]),
+    DATEADD(Calendar[Date], -1, MONTH)
+)
+```
+
+> What It Does
+
+> If current filter context is:
+
+> 10 Jan 2025 → 20 Jan 2025
+
+> Then DATEADD shifts it exactly:
+
+> 10 Dec 2024 → 20 Dec 2024* 
+
+### TOTALYTD
+Year-to-date calculation.
+
+### DATESMTD
+
+### DATESQTD
+
+---
+
 
 ---
 
