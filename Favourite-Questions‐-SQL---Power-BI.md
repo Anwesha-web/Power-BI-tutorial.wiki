@@ -134,6 +134,25 @@ Modern alternative to `ALL`.
 # 10. Explain Time Intelligence Functions
 
 ### PARALLELPERIOD
+```DAX
+Previous Month Sales =
+CALCULATE(
+    SUM(Sales[Amount]),
+    PARALLELPERIOD(Calendar[Date], -1, MONTH)
+)
+```
+
+> What It Does
+
+> If current filter context is:
+
+> 10 Jan 2025 → 20 Jan 2025
+
+> PARALLELPERIOD returns:
+
+> 1 Dec 2024 → 31 Dec 2024
+
+> 👉 It returns the full previous month, not exact shifted dates.
 
 ### SAMEPERIODLASTYEAR
 ```DAX
@@ -143,6 +162,18 @@ CALCULATE(
     SAMEPERIODLASTYEAR(Date[Date])
 )
 ```
+
+> What It Does
+
+> If current selection is:
+
+> 10 Jan 2025 → 20 Jan 2025
+
+> It returns:
+
+> 10 Jan 2024 → 20 Jan 2024
+
+> 👉 Exact same date range last year.
 
 ### DATEADD
 Shifts dates dynamically.
@@ -163,6 +194,59 @@ CALCULATE(
 > Then DATEADD shifts it exactly:
 
 > 10 Dec 2024 → 20 Dec 2024* 
+
+### Visual Comparison Including PARALLELPERIOD(-1, YEAR)
+
+Suppose current selection is:
+
+15 March 2025 → 20 March 2025
+DATEADD(Calendar[Date], -1, MONTH)
+
+Returns:
+
+15 Feb 2025 → 20 Feb 2025
+
+✅ Exact shifted dates preserved
+
+PARALLELPERIOD(Calendar[Date], -1, MONTH)
+
+Returns:
+
+1 Feb 2025 → 28 Feb 2025
+
+✅ Entire previous month
+
+SAMEPERIODLASTYEAR(Calendar[Date])
+
+Returns:
+
+15 March 2024 → 20 March 2024
+
+✅ Exact same dates last year
+
+PARALLELPERIOD(Calendar[Date], -1, YEAR)
+
+Returns:
+
+1 Jan 2024 → 31 Dec 2024
+
+✅ Entire previous year
+
+Important Interview Insight
+
+Even if only a few days are selected:
+
+15 March 2025 → 20 March 2025
+
+PARALLELPERIOD(-1, YEAR) does NOT return:
+
+15 March 2024 → 20 March 2024
+
+Instead it expands to the full year:
+
+1 Jan 2024 → 31 Dec 2024
+
+because PARALLELPERIOD works on complete period boundaries.
 
 ### TOTALYTD
 Year-to-date calculation.
