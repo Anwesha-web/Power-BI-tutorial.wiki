@@ -399,5 +399,110 @@ Use monthly summarized table.
 
 ---
 
+## 14. What Are Workspaces?
+
+## Answer
+Collaboration environments for:
+- Reports
+- Dashboards
+- Datasets
+- Dataflows
+
+---
+
+## 15. What is a Dataflow?
+
+## Answer
+Reusable ETL layer in Power BI Service.
+
+Built using Power Query online.
+
+## Benefits
+- Centralized transformations
+- Reusability
+- Reduced duplication
+
+---
+
+## 16. What is DAX Studio?
+
+## Answer
+External tool used for:
+- Query analysis
+- Performance tuning
+- Server timings
+- VertiPaq analysis
+
+---
+
+## 17. How Do You Handle Stakeholder Requirements?
+
+## Answer Structure
+- Requirement gathering
+- KPI discussion
+- Mockup/wireframe
+- Agile sprint delivery
+- UAT validation
+- Performance tuning
+- Documentation
+
+---
+## 18. Explain End-to-End Power BI Development Lifecycle
+
+## Steps
+- Requirement gathering
+- Source analysis
+- ETL using Power Query
+- Data modeling
+- DAX calculations
+- Visualization
+- Performance optimization
+- Security implementation
+- Testing/UAT
+- Deployment
+- Monitoring & maintenance
+
+---
+
+## 19. What Are the Most Important External Tools?
+
+## Important Tools
+- DAX Studio
+- Tabular Editor
+- ALM Toolkit
+- VertiPaq Analyzer
+- SQL Profiler
+
+---
+
+## 20. Explain Dynamic Measures
+
+## Example
+```DAX
+Selected Metric =
+SWITCH(
+    SELECTEDVALUE(Metric[Name]),
+    "Sales", [Sales],
+    "Profit", [Profit]
+)
+```
+
+---
+
+## 21. What is a Semantic Model?
+
+## Answer
+Centralized reusable business data model.
+
+Contains:
+- Tables
+- Relationships
+- Measures
+- Security
+
+---
+
+
+
 
 # SECTION 2- SQL
