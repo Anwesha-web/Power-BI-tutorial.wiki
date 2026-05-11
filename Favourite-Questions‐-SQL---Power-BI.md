@@ -1,6 +1,6 @@
 ## How Do You Optimize Power BI Performance?
 
-###Techniques
+### Techniques
 Star schema
 Reduce visuals
 Optimize DAX
