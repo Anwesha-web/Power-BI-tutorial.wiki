@@ -250,6 +250,13 @@ because PARALLELPERIOD works on complete period boundaries.
 
 ### TOTALYTD
 Year-to-date calculation.
+```DAX
+YTD Sales =
+TOTALYTD(
+    SUM(Sales[SalesAmount]),
+    Sales[Date]
+)
+```
 
 ### DATESMTD
 
