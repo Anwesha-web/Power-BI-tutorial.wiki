@@ -343,7 +343,9 @@ Power BI sends your transformation steps back to the original data source (SQL S
 
 So instead of:
 
-'Database → Full Data → Power BI does filtering/sorting'
+```
+Database → Full Data → Power BI does filtering/sorting
+```
 
 It becomes:
 
