@@ -6,7 +6,7 @@
 * Remove unused columns
 * Reduce cardinality
 
-** Optimize DAX**
+**Optimize DAX**
 * Prefer measures instead of calculated columns
 * Use variables in DAX
 
