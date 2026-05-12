@@ -300,9 +300,13 @@ Compared:
 
 ```sql
 SELECT
-    SUM(Transaction_Amount)
-FROM Transactions
-WHERE Transaction_Status='SUCCESS'
+    SUM(t.Transaction_Amount) AS SQL_Total,
+    SUM(f.Report_Amount) AS Finance_Report_Total,
+    SUM(t.Transaction_Amount) - SUM(f.Report_Amount) AS Difference
+FROM Transactions t
+INNER JOIN Finance_Report f
+    ON t.Transaction_ID = f.Transaction_ID
+WHERE t.Transaction_Status = 'SUCCESS';
 ```
 
 ---
