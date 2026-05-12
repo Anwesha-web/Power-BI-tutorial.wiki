@@ -506,3 +506,23 @@ Contains:
 
 
 # SECTION 2- SQL
+
+### When to use PARTITION BY with RANK
+Use PARTITION BY When:
+
+You hear phrases like:
+
+within each
+per customer
+per branch
+per region
+inside every department
+group-wise ranking
+Do NOT Use PARTITION BY When:
+
+You want:
+
+overall top customers
+overall highest sales
+global ranking
+company-wide comparison
