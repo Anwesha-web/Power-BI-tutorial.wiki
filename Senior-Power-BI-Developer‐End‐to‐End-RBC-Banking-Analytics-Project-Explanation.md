@@ -86,10 +86,6 @@ The project covered:
 
 We used multiple data sources:
 
-# 5. Data Sources Used
-
-We used multiple data sources:
-
 | Data Source | Example Tables / Files Used | Purpose |
 |---|---|---|
 | SQL Server | Transactions, Accounts, Loans, ATM_Status, Branch_Master | Core transactional banking data |
@@ -891,113 +887,532 @@ Used for:
 - Suspicious transaction monitoring
 - Risk analysis
 - Compliance reporting
-
 ---
 
-## K. Handling / Replacing Anomalies
+## K. ATM Monitoring Analysis
 
-### Method 1 — Capping Extreme Values
+Analyzed:
 
-#### Example Query
+- ATM uptime %
+- Downtime trends
+- Failure frequency
+
+### SQL
 
 ```sql
 SELECT
-    Transaction_ID,
-    CASE
-        WHEN amount > (
-            SELECT AVG(amount) + 3 * STDDEV(amount)
-            FROM transactions
-        )
-        THEN (
-            SELECT AVG(amount) + 3 * STDDEV(amount)
-            FROM transactions
-        )
-
-        WHEN amount < (
-            SELECT AVG(amount) - 3 * STDDEV(amount)
-            FROM transactions
-        )
-        THEN (
-            SELECT AVG(amount) - 3 * STDDEV(amount)
-            FROM transactions
-        )
-
-        ELSE amount
-    END AS Cleaned_Amount
-FROM transactions
+    ATM_ID,
+    SUM(Uptime_Hours) AS Uptime,
+    SUM(Downtime_Hours) AS Downtime
+FROM ATM_Status
+GROUP BY ATM_ID
 ```
-
-### Purpose
-
-Used to:
-
-- Reduce impact of outliers
-- Stabilize reporting
-- Improve ML/data analysis quality
-- Prevent skewed KPIs
 
 ---
 
-### Method 2 — Removing Anomalies
+# 11. Example SQL Query – Transaction Summary
 
-#### Example Query
+```sql
+SELECT 
+    Branch_ID,
+    CAST(Transaction_Date AS DATE) AS TransactionDate,
+    COUNT(*) AS TotalTransactions,
+    SUM(Transaction_Amount) AS TotalAmount
+FROM Transactions
+WHERE Transaction_Status = 'SUCCESS'
+GROUP BY 
+    Branch_ID,
+    CAST(Transaction_Date AS DATE)
+```
+
+## Purpose
+
+Used to calculate:
+
+- Daily branch transaction count
+- Total transaction amount
+
+---
+
+# 12. Example SQL Query – Failed Transactions
+
+```sql
+SELECT 
+    Branch_ID,
+    COUNT(*) AS FailedTransactions
+FROM Transactions
+WHERE Transaction_Status = 'FAILED'
+GROUP BY Branch_ID
+```
+
+## Business Use
+
+To identify branches with high transaction failures.
+
+---
+
+# 13. Example SQL Query – Duplicate Detection
+
+```sql
+SELECT 
+    Customer_ID,
+    COUNT(*) AS DuplicateCount
+FROM Customers
+GROUP BY Customer_ID
+HAVING COUNT(*) > 1
+```
+
+## Purpose
+
+Data quality validation.
+
+---
+
+# 14. Example SQL Query – Window Function
+
+```sql
+SELECT
+    Customer_ID,
+    Transaction_Date,
+    Transaction_Amount,
+    SUM(Transaction_Amount) OVER
+    (
+        PARTITION BY Customer_ID
+        ORDER BY Transaction_Date
+    ) AS RunningTotal
+FROM Transactions
+```
+
+## Used For
+
+Customer spending trend analysis.
+
+---
+
+# 15. Example SQL Query – Ranking Top Branches
 
 ```sql
 SELECT *
-FROM transactions
-WHERE amount BETWEEN
+FROM
 (
-    SELECT AVG(amount) - 3 * STDDEV(amount)
-    FROM transactions
-)
-AND
-(
-    SELECT AVG(amount) + 3 * STDDEV(amount)
-    FROM transactions
-)
+    SELECT
+        Branch_ID,
+        SUM(Transaction_Amount) AS Revenue,
+        RANK() OVER
+        (
+            ORDER BY SUM(Transaction_Amount) DESC
+        ) AS RankNo
+    FROM Transactions
+    GROUP BY Branch_ID
+) A
+WHERE RankNo <= 10
 ```
-
-### Business Use
-
-Used when:
-
-- Building clean analytical datasets
-- Creating financial reports
-- Performing trend analysis
-- Training predictive models
 
 ---
 
-### Method 3 — Flagging Anomalies Instead of Removing
+# 16. Stored Procedures Used
 
-#### Example Query
+We created stored procedures for:
+
+- Daily data extraction
+- Pre-aggregated reporting tables
+- Incremental loads
+
+## Example
+
+```sql
+CREATE PROCEDURE usp_DailyTransactionLoad
+AS
+BEGIN
+
+INSERT INTO Daily_Transaction_Summary
+SELECT
+    Branch_ID,
+    CAST(Transaction_Date AS DATE),
+    COUNT(*),
+    SUM(Transaction_Amount)
+FROM Transactions
+WHERE Transaction_Date >= DATEADD(DAY,-1,GETDATE())
+GROUP BY
+    Branch_ID,
+    CAST(Transaction_Date AS DATE)
+
+END
+```
+
+---
+
+# 17. SQL Performance Optimization
+
+## A. Indexing
+
+### Added Indexes
+
+```sql
+CREATE NONCLUSTERED INDEX IDX_CustomerID
+ON Transactions(Customer_ID)
+```
+
+---
+
+## B. Partitioning
+
+Partitioned huge transaction tables by:
+
+- Transaction_Date
+
+---
+
+## C. Avoided SELECT *
+
+### Optimized Query
 
 ```sql
 SELECT
     Transaction_ID,
-    amount,
-    CASE
-        WHEN amount > (
-            SELECT AVG(amount) + 3 * STDDEV(amount)
-            FROM transactions
-        )
-        OR amount < (
-            SELECT AVG(amount) - 3 * STDDEV(amount)
-            FROM transactions
-        )
-        THEN 'ANOMALY'
-
-        ELSE 'NORMAL'
-    END AS TransactionFlag
-FROM transactions
+    Customer_ID,
+    Transaction_Amount
+FROM Transactions
 ```
 
-### Business Use
+---
 
-Used for:
+## D. Used CTEs
 
-- Fraud monitoring
-- Compliance reporting
-- Risk analysis
-- Suspicious activity detection
-- Audit reporting
+### Query
+
+```sql
+WITH TransactionData AS
+(
+    SELECT
+        Transaction_ID,
+        Customer_ID,
+        Transaction_Amount
+    FROM Transactions
+)
+
+SELECT *
+FROM TransactionData
+```
+
+---
+
+## E. Removed Unnecessary Joins
+
+Reduced:
+
+- Memory usage
+- Query execution time
+
+---
+
+## F. Pre-Aggregated Tables
+
+Created summary tables for:
+
+- Daily transactions
+- Monthly revenue
+- Branch KPIs
+
+### Example
+
+```sql
+CREATE TABLE Daily_Transaction_Summary AS
+SELECT
+    Branch_ID,
+    CAST(Transaction_Date AS DATE) AS TransactionDate,
+    COUNT(*) AS TotalTransactions,
+    SUM(Transaction_Amount) AS TotalAmount
+FROM Transactions
+GROUP BY
+    Branch_ID,
+    CAST(Transaction_Date AS DATE)
+```
+
+---
+
+# 18. Incremental Load Logic
+
+Instead of full load:
+
+- Loaded only latest records.
+
+### Query
+
+```sql
+SELECT *
+FROM Transactions
+WHERE Transaction_Date >
+(
+    SELECT MAX(Transaction_Date)
+    FROM Fact_Transactions
+)
+```
+
+---
+
+# 19. Data Modeling
+
+Used:
+
+- Star schema
+- Fact tables
+- Dimension tables
+
+## Fact Tables
+
+| Table | Purpose |
+|---|---|
+| Fact_Transactions | Transaction data |
+| Fact_Loans | Loan data |
+| Fact_ATM | ATM monitoring |
+
+## Dimension Tables
+
+| Table | Purpose |
+|---|---|
+| Dim_Customer | Customer details |
+| Dim_Date | Calendar |
+| Dim_Branch | Branch information |
+| Dim_Product | Product details |
+
+---
+
+# 20. DAX Measures & KPIs
+
+## A. Total Transactions
+
+```DAX
+Total Transactions =
+COUNTROWS(Transactions)
+```
+
+---
+
+## B. Failed Transaction %
+
+```DAX
+Failed Transaction % =
+DIVIDE(
+    [Failed Transactions],
+    [Total Transactions]
+)
+```
+
+---
+
+## C. Running Total
+
+```DAX
+Running Total Revenue =
+CALCULATE(
+    [Total Revenue],
+    FILTER(
+        ALL(DateTable),
+        DateTable[Date] <= MAX(DateTable[Date])
+    )
+)
+```
+
+---
+
+## D. Rolling Average
+
+```DAX
+Rolling 3 Month Avg =
+AVERAGEX(
+    DATESINPERIOD(
+        DateTable[Date],
+        MAX(DateTable[Date]),
+        -3,
+        MONTH
+    ),
+    [Total Revenue]
+)
+```
+
+---
+
+## E. Customer Churn
+
+Customers active previously but inactive currently.
+
+---
+
+## F. CASA Growth %
+
+```DAX
+CASA Growth % =
+DIVIDE(
+    [Current CASA]-[Previous CASA],
+    [Previous CASA]
+)
+```
+
+---
+
+## G. NPA Ratio
+
+```DAX
+NPA Ratio =
+DIVIDE(
+    [NPA Loans],
+    [Total Loans]
+)
+```
+
+---
+
+## H. Loan Approval Rate
+
+```DAX
+Loan Approval Rate =
+DIVIDE(
+    [Approved Loans],
+    [Total Applications]
+)
+```
+
+---
+
+## I. ATM Uptime %
+
+```DAX
+ATM Uptime % =
+DIVIDE(
+    SUM(ATM[Uptime_Hours]),
+    SUM(ATM[Total_Hours])
+)
+```
+
+---
+
+# 21. Dashboards Built
+
+## A. Executive Dashboard
+
+Contained:
+
+- Revenue KPIs
+- CASA growth
+- NPA ratio
+- Customer growth
+- Branch performance
+- Revenue trends
+
+---
+
+## B. Transaction Dashboard
+
+Contained:
+
+- Success/failure trends
+- Peak hour analysis
+- Anomaly detection
+- Transaction heatmaps
+
+---
+
+## C. Customer Analytics Dashboard
+
+Contained:
+
+- Active customers
+- Churn analysis
+- Product penetration
+- Cross-sell opportunities
+
+---
+
+## D. Risk Dashboard
+
+Contained:
+
+- High-risk customers
+- NPA trends
+- Risk exposure
+- Default analysis
+
+---
+
+## E. ATM Dashboard
+
+Contained:
+
+- ATM uptime
+- Downtime trends
+- Failure monitoring
+- Location analysis
+
+---
+
+# 22. Testing Performed
+
+## A. Data Validation Testing
+
+Compared:
+
+- SQL outputs
+- Power BI outputs
+- Finance reports
+
+---
+
+## B. KPI Validation
+
+Validated:
+
+- DAX calculations
+- KPI percentages
+- Trend calculations
+
+---
+
+## C. Performance Testing
+
+Checked:
+
+- Dashboard load time
+- Query duration
+- Refresh performance
+
+---
+
+## D. UAT Testing
+
+Business users validated:
+
+- Filters
+- Drill-through
+- KPI correctness
+- Export functionality
+
+---
+
+# 23. Deployment & Security
+
+Implemented:
+
+- Row-Level Security
+- Scheduled refresh
+- Workspace deployment
+- Power BI apps
+- Gateway connectivity
+
+---
+
+# 24. Final Interview Summary
+
+> “In the RBC banking analytics project, I worked as a Senior Power BI Developer handling complete end-to-end reporting lifecycle activities including business requirement gathering, SQL data extraction, validation, cleaning, Power Query transformations, data analysis, data modeling, DAX development, dashboard creation, optimization, testing, and deployment.
+>
+> I worked extensively on banking analytics areas such as transaction monitoring, CASA analysis, NPA ratio analysis, customer churn, cross-sell opportunities, ATM monitoring, risk analysis, and transaction anomaly detection.
+>
+> Before analysis, I performed SQL-based data validation activities such as null checks, duplicate validation, referential integrity validation, finance reconciliation, invalid date validation, missing value handling using COALESCE, anomaly detection using statistical methods, and data standardization.
+>
+> Additional transformations were done in Power Query including data type conversion, merges, appends, pivot/unpivot, conditional columns, and query folding optimization.
+>
+> On the SQL side, I optimized large-volume banking datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
+>
+> In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, CASA growth, NPA ratio, churn analysis, and anomaly detection metrics, and built interactive dashboards for executives, operations teams, branch managers, and risk teams.”
+
+:contentReference[oaicite:0]{index=0}
