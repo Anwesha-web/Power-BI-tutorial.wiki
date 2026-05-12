@@ -316,6 +316,24 @@ After validation, we cleaned the data.
 ## A. Removing Duplicates
 
 ### Query
+```sql
+WITH DuplicateCTE AS
+(
+    SELECT *,
+           ROW_NUMBER() OVER
+           (
+               PARTITION BY Transaction_ID
+               ORDER BY Load_Date DESC
+           ) AS RN
+    FROM Transactions
+)
+
+DELETE
+FROM DuplicateCTE
+WHERE RN > 1
+```
+
+Or
 
 ```sql
 DELETE FROM Transactions
