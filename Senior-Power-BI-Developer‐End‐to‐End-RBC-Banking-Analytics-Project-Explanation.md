@@ -319,18 +319,23 @@ After validation, we cleaned the data.
 ```sql
 WITH DuplicateCTE AS
 (
-    SELECT *,
-           ROW_NUMBER() OVER
-           (
-               PARTITION BY Transaction_ID
-               ORDER BY Load_Date DESC
-           ) AS RN
+    SELECT 
+        ctid,
+        ROW_NUMBER() OVER
+        (
+            PARTITION BY Transaction_ID
+            ORDER BY Load_Date DESC
+        ) AS RN
     FROM Transactions
 )
 
-DELETE
-FROM DuplicateCTE
-WHERE RN > 1
+DELETE FROM Transactions
+WHERE ctid IN
+(
+    SELECT ctid
+    FROM DuplicateCTE
+    WHERE RN > 1
+);
 ```
 
 Or
