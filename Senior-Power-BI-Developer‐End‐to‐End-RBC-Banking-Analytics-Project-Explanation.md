@@ -254,6 +254,26 @@ WHERE Transaction_Date > CURRENT_DATE;
 
 ---
 
+# B. Checking Invalid Email Formats
+
+### Query
+
+```sql
+SELECT *
+FROM Customers
+WHERE Email NOT LIKE '%@%.%';
+```
+
+### Purpose
+
+Used to detect:
+
+- Incorrect customer email entries
+- Invalid communication records
+- CRM quality issues
+
+---
+
 ## G. Negative Amount Validation
 
 ### Query
