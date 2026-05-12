@@ -1412,6 +1412,8 @@ Implemented:
 > I worked extensively on banking analytics areas such as transaction monitoring, CASA analysis, NPA ratio analysis, customer churn, cross-sell opportunities, ATM monitoring, risk analysis, and transaction anomaly detection.
 >
 > Before analysis, I performed SQL-based data validation activities such as null checks, duplicate validation, referential integrity validation, finance reconciliation, invalid date validation, missing value handling using COALESCE, anomaly detection using statistical methods, and data standardization.
+
+>I performed initial data validation and cleaning in SQL for large-scale filtering, joins, duplicate removal, null handling, and business rule checks. Then I used Power Query for final transformation, datatype corrections, formatting, derived columns, and report-ready shaping before loading into Power BI.
 >
 > Additional transformations were done in Power Query including data type conversion, merges, appends, pivot/unpivot, conditional columns, and query folding optimization.
 >
