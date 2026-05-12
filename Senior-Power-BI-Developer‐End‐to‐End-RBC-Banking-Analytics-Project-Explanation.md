@@ -86,14 +86,18 @@ The project covered:
 
 We used multiple data sources:
 
-| Data Source | Purpose |
-|---|---|
-| SQL Server | Core transactional data |
-| Oracle | Customer master data |
-| Excel Files | Manual adjustments |
-| CSV Files | Vendor uploads |
-| APIs | Real-time transaction feeds |
-| SharePoint | Compliance documents |
+# 5. Data Sources Used
+
+We used multiple data sources:
+
+| Data Source | Example Tables / Files Used | Purpose |
+|---|---|---|
+| SQL Server | Transactions, Accounts, Loans, ATM_Status, Branch_Master | Core transactional banking data |
+| Oracle | Customers, Customer_Products, Loan_Customers, KYC_Master | Customer master and loan system data |
+| Excel Files | Manual_Adjustments.xlsx, Branch_Targets.xlsx, Monthly_KPI.xlsx | Manual adjustments and business inputs |
+| CSV Files | Vendor_Transactions.csv, ATM_Vendor_Data.csv, External_Customer_Data.csv | Vendor uploads and external datasets |
+| APIs | RealTime_Transactions_API, DigitalBanking_API, PaymentGateway_API | Real-time transaction feeds |
+| SharePoint | Compliance_Documents, Audit_Reports, Regulatory_Files | Compliance and audit-related documents |
 
 ---
 
