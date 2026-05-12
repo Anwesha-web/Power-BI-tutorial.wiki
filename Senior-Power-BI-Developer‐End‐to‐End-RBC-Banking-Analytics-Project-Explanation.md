@@ -23,7 +23,7 @@ The goal was to replace manual Excel reporting with centralized automated Power 
 
 We automated reporting using:
 
-- SQL Server
+- PostgreSQL
 - Power BI
 - Power Query
 - DAX
@@ -88,7 +88,7 @@ We used multiple data sources:
 
 | Data Source | Example Tables / Files Used | Purpose |
 |---|---|---|
-| SQL Server | Transactions, Accounts, Loans, ATM_Status, Branch_Master | Core transactional banking data |
+| PostgreSQL | Transactions, Accounts, Loans, ATM_Status, Branch_Master | Core transactional banking data |
 | Oracle | Customers, Customer_Products, Loan_Customers, KYC_Master | Customer master and loan system data |
 | Excel Files | Manual_Adjustments.xlsx, Branch_Targets.xlsx, Monthly_KPI.xlsx | Manual adjustments and business inputs |
 | CSV Files | Vendor_Transactions.csv, ATM_Vendor_Data.csv, External_Customer_Data.csv | Vendor uploads and external datasets |
@@ -135,7 +135,7 @@ We analyzed:
 
 | Source | Usage |
 |---|---|
-| SQL Server | Transactional data |
+| PostgreSQL | Transactional data |
 | Oracle | Customer & loan systems |
 | Excel | Manual adjustments |
 | CSV | External vendor data |
@@ -179,7 +179,7 @@ FROM Transactions
 WHERE
     Customer_ID IS NULL
     OR Transaction_Amount IS NULL
-    OR Transaction_Date IS NULL
+    OR Transaction_Date IS NULL;
 ```
 
 ---
@@ -195,17 +195,8 @@ SELECT
     COALESCE(Customer_ID,0) AS Customer_ID,
     COALESCE(Customer_Name,'UNKNOWN') AS Customer_Name,
     COALESCE(Email,'NOT AVAILABLE') AS Email
-FROM Customers
+FROM Customers;
 ```
-
-### Purpose
-
-Used for:
-
-- Replacing NULL values
-- Preventing blank dashboard fields
-- Standardizing reporting output
-- Improving data quality
 
 ---
 
@@ -217,17 +208,8 @@ Used for:
 SELECT
     Transaction_ID,
     COALESCE(Transaction_Amount,0) AS TransactionAmount
-FROM Transactions
+FROM Transactions;
 ```
-
-### Purpose
-
-Used to avoid NULL values affecting:
-
-- Revenue calculations
-- KPI metrics
-- Aggregations
-- Dashboard visuals
 
 ---
 
@@ -241,7 +223,7 @@ SELECT
     COUNT(*) AS DuplicateCount
 FROM Transactions
 GROUP BY Transaction_ID
-HAVING COUNT(*) > 1
+HAVING COUNT(*) > 1;
 ```
 
 ---
@@ -255,7 +237,7 @@ SELECT *
 FROM Transactions T
 LEFT JOIN Customers C
 ON T.Customer_ID = C.Customer_ID
-WHERE C.Customer_ID IS NULL
+WHERE C.Customer_ID IS NULL;
 ```
 
 ---
@@ -267,7 +249,7 @@ WHERE C.Customer_ID IS NULL
 ```sql
 SELECT *
 FROM Transactions
-WHERE Transaction_Date > GETDATE()
+WHERE Transaction_Date > CURRENT_DATE;
 ```
 
 ---
@@ -279,7 +261,7 @@ WHERE Transaction_Date > GETDATE()
 ```sql
 SELECT *
 FROM Transactions
-WHERE Transaction_Amount < 0
+WHERE Transaction_Amount < 0;
 ```
 
 ---
@@ -316,39 +298,34 @@ After validation, we cleaned the data.
 ### Query
 
 ```sql
-WITH DuplicateCTE AS
+DELETE FROM Transactions
+WHERE ctid IN
 (
-    SELECT *,
-           ROW_NUMBER() OVER
-           (
-               PARTITION BY Transaction_ID
-               ORDER BY Load_Date DESC
-           ) AS RN
-    FROM Transactions
-)
-
-DELETE
-FROM DuplicateCTE
-WHERE RN > 1
+    SELECT ctid
+    FROM
+    (
+        SELECT
+            ctid,
+            ROW_NUMBER() OVER
+            (
+                PARTITION BY Transaction_ID
+                ORDER BY Load_Date DESC
+            ) AS RN
+        FROM Transactions
+    ) t
+    WHERE RN > 1
+);
 ```
 
 ---
 
 ## B. Standardizing Text Values
 
-### Problem
-
-Values existed as:
-
-- success
-- Success
-- SUCCESS
-
 ### Query
 
 ```sql
 UPDATE Transactions
-SET Transaction_Status = UPPER(Transaction_Status)
+SET Transaction_Status = UPPER(Transaction_Status);
 ```
 
 ---
@@ -359,7 +336,7 @@ SET Transaction_Status = UPPER(Transaction_Status)
 
 ```sql
 UPDATE Customers
-SET Customer_Name = LTRIM(RTRIM(Customer_Name))
+SET Customer_Name = TRIM(Customer_Name);
 ```
 
 ---
@@ -371,14 +348,12 @@ SET Customer_Name = LTRIM(RTRIM(Customer_Name))
 ```sql
 SELECT
     CAST(Transaction_Date AS DATE)
-FROM Transactions
+FROM Transactions;
 ```
 
 ---
 
 ## E. DATE_TRUNC for Date Extraction
-
-`DATE_TRUNC()` is commonly used in PostgreSQL, Snowflake, Databricks, and modern SQL platforms to extract or truncate date parts.
 
 ### Example Query
 
@@ -388,18 +363,8 @@ SELECT
     COUNT(*) AS TotalTransactions,
     SUM(Transaction_Amount) AS TotalAmount
 FROM Transactions
-GROUP BY DATE_TRUNC('day', Transaction_Date)
+GROUP BY DATE_TRUNC('day', Transaction_Date);
 ```
-
-### Business Use
-
-Used for:
-
-- Daily trend analysis
-- Monthly reporting
-- Time-series analysis
-- Dashboard aggregations
-- Financial reporting
 
 ---
 
@@ -413,7 +378,7 @@ SELECT
     SUM(Transaction_Amount) AS MonthlyRevenue
 FROM Transactions
 GROUP BY DATE_TRUNC('month', Transaction_Date)
-ORDER BY TransactionMonth
+ORDER BY TransactionMonth;
 ```
 
 ---
@@ -431,17 +396,8 @@ SELECT
 FROM Transactions
 GROUP BY
     Branch_ID,
-    DATE_TRUNC('month', Transaction_Date)
+    DATE_TRUNC('month', Transaction_Date);
 ```
-
-### Business Use
-
-Used to analyze:
-
-- Monthly branch performance
-- Revenue trends
-- Seasonal transaction patterns
-- Operational KPIs
 
 ---
 
@@ -452,7 +408,7 @@ Used to analyze:
 ```sql
 UPDATE Customers
 SET Email='UNKNOWN'
-WHERE Email IS NULL
+WHERE Email IS NULL;
 ```
 
 ---
@@ -577,7 +533,7 @@ ELSE "Normal"
 
 Very important optimization technique.
 
-Transformations were pushed back to SQL source instead of Power BI processing locally.
+Transformations were pushed back to PostgreSQL source instead of Power BI processing locally.
 
 #### Benefit
 
@@ -606,7 +562,7 @@ SELECT
     SUM(Transaction_Amount) AS TotalRevenue
 FROM Transactions
 WHERE Transaction_Status='SUCCESS'
-GROUP BY Branch_ID
+GROUP BY Branch_ID;
 ```
 
 ### Insights Generated
@@ -632,7 +588,7 @@ Analyzed:
 ```sql
 SELECT DISTINCT Customer_ID
 FROM Transactions
-WHERE Transaction_Date >= DATEADD(DAY,-90,GETDATE())
+WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '90 days';
 ```
 
 ---
@@ -656,7 +612,7 @@ SELECT
         ELSE 'Regular'
     END AS CustomerSegment
 FROM Transactions
-GROUP BY Customer_ID
+GROUP BY Customer_ID;
 ```
 
 ### Business Use
@@ -677,13 +633,13 @@ Used for:
 ```sql
 SELECT DISTINCT Customer_ID
 FROM Transactions
-WHERE Transaction_Date >= DATEADD(MONTH,-6,GETDATE())
+WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '6 months'
 
 EXCEPT
 
 SELECT DISTINCT Customer_ID
 FROM Transactions
-WHERE Transaction_Date >= DATEADD(MONTH,-3,GETDATE())
+WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '3 months';
 ```
 
 ### Logic
@@ -704,7 +660,7 @@ FROM
 (
     SELECT DISTINCT Customer_ID
     FROM Transactions
-    WHERE Transaction_Date >= DATEADD(MONTH,-6,GETDATE())
+    WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '6 months'
 ) T1
 
 INNER JOIN
@@ -712,10 +668,10 @@ INNER JOIN
 (
     SELECT DISTINCT Customer_ID
     FROM Transactions
-    WHERE Transaction_Date >= DATEADD(MONTH,-3,GETDATE())
+    WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '3 months'
 ) T2
 
-ON T1.Customer_ID = T2.Customer_ID
+ON T1.Customer_ID = T2.Customer_ID;
 ```
 
 ### Business Use
@@ -755,7 +711,7 @@ SELECT
     SUM(Account_Balance) AS CASA_Balance
 FROM Accounts
 WHERE Account_Type IN ('Savings','Current')
-GROUP BY Branch_ID
+GROUP BY Branch_ID;
 ```
 
 ---
@@ -786,7 +742,7 @@ SELECT
         END) * 100.0
     /
     SUM(Loan_Amount) AS NPA_Ratio
-FROM Loans
+FROM Loans;
 ```
 
 ---
@@ -810,7 +766,7 @@ SELECT
     Customer_ID,
     COUNT(DISTINCT Product_Type) AS ProductCount
 FROM Customer_Products
-GROUP BY Customer_ID
+GROUP BY Customer_ID;
 ```
 
 ### Insights
@@ -839,7 +795,7 @@ SELECT
     Credit_Score,
     Loan_Amount
 FROM Loans
-WHERE Credit_Score < 600
+WHERE Credit_Score < 600;
 ```
 
 ---
@@ -887,6 +843,7 @@ Used for:
 - Suspicious transaction monitoring
 - Risk analysis
 - Compliance reporting
+
 ---
 
 ## K. ATM Monitoring Analysis
@@ -905,7 +862,7 @@ SELECT
     SUM(Uptime_Hours) AS Uptime,
     SUM(Downtime_Hours) AS Downtime
 FROM ATM_Status
-GROUP BY ATM_ID
+GROUP BY ATM_ID;
 ```
 
 ---
@@ -922,7 +879,7 @@ FROM Transactions
 WHERE Transaction_Status = 'SUCCESS'
 GROUP BY 
     Branch_ID,
-    CAST(Transaction_Date AS DATE)
+    CAST(Transaction_Date AS DATE);
 ```
 
 ## Purpose
@@ -942,7 +899,7 @@ SELECT
     COUNT(*) AS FailedTransactions
 FROM Transactions
 WHERE Transaction_Status = 'FAILED'
-GROUP BY Branch_ID
+GROUP BY Branch_ID;
 ```
 
 ## Business Use
@@ -959,7 +916,7 @@ SELECT
     COUNT(*) AS DuplicateCount
 FROM Customers
 GROUP BY Customer_ID
-HAVING COUNT(*) > 1
+HAVING COUNT(*) > 1;
 ```
 
 ## Purpose
@@ -980,7 +937,7 @@ SELECT
         PARTITION BY Customer_ID
         ORDER BY Transaction_Date
     ) AS RunningTotal
-FROM Transactions
+FROM Transactions;
 ```
 
 ## Used For
@@ -1005,7 +962,7 @@ FROM
     FROM Transactions
     GROUP BY Branch_ID
 ) A
-WHERE RankNo <= 10
+WHERE RankNo <= 10;
 ```
 
 ---
@@ -1021,8 +978,11 @@ We created stored procedures for:
 ## Example
 
 ```sql
-CREATE PROCEDURE usp_DailyTransactionLoad
+CREATE OR REPLACE FUNCTION usp_daily_transaction_load()
+RETURNS void
+LANGUAGE plpgsql
 AS
+$$
 BEGIN
 
 INSERT INTO Daily_Transaction_Summary
@@ -1032,14 +992,14 @@ SELECT
     COUNT(*),
     SUM(Transaction_Amount)
 FROM Transactions
-WHERE Transaction_Date >= DATEADD(DAY,-1,GETDATE())
+WHERE Transaction_Date >= CURRENT_DATE - INTERVAL '1 day'
 GROUP BY
     Branch_ID,
-    CAST(Transaction_Date AS DATE)
+    CAST(Transaction_Date AS DATE);
 
-END
+END;
+$$;
 ```
-
 ---
 
 # 17. SQL Performance Optimization
@@ -1049,8 +1009,8 @@ END
 ### Added Indexes
 
 ```sql
-CREATE NONCLUSTERED INDEX IDX_CustomerID
-ON Transactions(Customer_ID)
+CREATE INDEX IDX_CustomerID
+ON Transactions(Customer_ID);
 ```
 
 ---
@@ -1072,7 +1032,7 @@ SELECT
     Transaction_ID,
     Customer_ID,
     Transaction_Amount
-FROM Transactions
+FROM Transactions;
 ```
 
 ---
@@ -1092,7 +1052,7 @@ WITH TransactionData AS
 )
 
 SELECT *
-FROM TransactionData
+FROM TransactionData;
 ```
 
 ---
@@ -1126,7 +1086,7 @@ SELECT
 FROM Transactions
 GROUP BY
     Branch_ID,
-    CAST(Transaction_Date AS DATE)
+    CAST(Transaction_Date AS DATE);
 ```
 
 ---
@@ -1146,7 +1106,7 @@ WHERE Transaction_Date >
 (
     SELECT MAX(Transaction_Date)
     FROM Fact_Transactions
-)
+);
 ```
 
 ---
@@ -1414,5 +1374,3 @@ Implemented:
 > On the SQL side, I optimized large-volume banking datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
 >
 > In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, CASA growth, NPA ratio, churn analysis, and anomaly detection metrics, and built interactive dashboards for executives, operations teams, branch managers, and risk teams.”
-
-:contentReference[oaicite:0]{index=0}
