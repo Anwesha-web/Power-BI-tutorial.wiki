@@ -481,6 +481,7 @@ Power Query helped:
 Transaction date came as text.
 
 Used:
+Using Power Query Transform → Change Data Type → Date
 
 ```powerquery
 Date.From([TransactionDate])
