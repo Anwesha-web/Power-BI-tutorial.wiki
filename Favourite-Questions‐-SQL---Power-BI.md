@@ -17,7 +17,7 @@
 * Avoid heavy slicers
 * Disable unnecessary interactions
 
-* Power Query Optimization
+**Power Query Optimization**
 
 I ensure:
 
