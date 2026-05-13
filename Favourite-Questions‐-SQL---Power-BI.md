@@ -22,6 +22,15 @@
 * Aggregations
 * Query folding
 
+**DirectQuery Optimization**
+
+* If DirectQuery is used:
+
+* Optimize source indexes
+* Reduce visuals per page
+* Avoid complex DAX
+* Use aggregations
+
 ## 2. What is Power BI Architecture?
 
 ### Answer
