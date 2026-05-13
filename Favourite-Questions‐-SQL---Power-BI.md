@@ -17,10 +17,21 @@
 * Avoid heavy slicers
 * Disable unnecessary interactions
 
-**Refresh Optimization**
+* Power Query Optimization
+
+I ensure:
+
+* Query folding is working
+* Heavy transformations happen in SQL instead of Power Query
+* Remove unnecessary merge operations
+
+**Aggregation Strategy**
+
+For huge datasets:
+
 * Incremental refresh
-* Aggregations
-* Query folding
+* Aggregation tables
+* Composite models
 
 **DirectQuery Optimization**
 
