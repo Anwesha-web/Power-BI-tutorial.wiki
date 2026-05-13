@@ -10,6 +10,7 @@
 **Optimize DAX**
 * Prefer measures instead of calculated columns
 * Use variables in DAX
+* Avoid heavy filters
 
 **Report Optimization**
 * Reduce visuals
