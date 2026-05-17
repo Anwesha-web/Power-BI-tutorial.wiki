@@ -1417,6 +1417,6 @@ Implemented:
 >
 > Additional transformations were done in Power Query including data type conversion, merges, appends, pivot/unpivot, conditional columns, and query folding optimization.
 >
-> On the SQL side, I optimized large-volume banking datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
+> On the SQL side, I optimized large-volume banking datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, subqueries, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
 >
 > In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, CASA growth, NPA ratio, churn analysis, and anomaly detection metrics, and built interactive dashboards for executives, operations teams, branch managers, and risk teams.”
