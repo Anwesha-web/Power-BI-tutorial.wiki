@@ -317,6 +317,14 @@ After validation, we cleaned the data.
 
 ### Query
 ```sql
+DELETE FROM Transactions
+WHERE ctid NOT IN
+(SELECT MIN(ctid)
+FROM Transactions
+GROUP BY Transaction_ID
+);
+```
+```sql
 WITH DuplicateCTE AS
 (
     SELECT 
