@@ -597,7 +597,7 @@ Because developers:
 
 ## Q43. What is normalization?
 
-Reducing redundancy.
+Dividing large tables into smaller to reduce redundancy.
 
 Normal forms:
 - 1NF
