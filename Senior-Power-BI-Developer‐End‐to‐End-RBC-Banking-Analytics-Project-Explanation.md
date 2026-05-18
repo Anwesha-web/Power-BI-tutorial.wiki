@@ -1428,3 +1428,18 @@ Implemented:
 > On the SQL side, I optimized large-volume banking datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, subqueries, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
 >
 > In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, CASA growth, NPA ratio, churn analysis, and anomaly detection metrics, and built interactive dashboards for executives, operations teams, branch managers, and risk teams.”
+
+
+“In the PepsiCo supply chain and sales analytics project, I worked as a Senior Power BI Developer handling complete end-to-end reporting lifecycle activities including business requirement gathering, SQL data extraction, validation, cleaning, Power Query transformations, data analysis, data modeling, DAX development, dashboard creation, optimization, testing, and deployment.
+
+I worked extensively on supply chain and sales analytics areas such as sales performance analysis, inventory tracking, demand forecasting, order fulfillment analysis, distributor performance, customer retention, product category analysis, logistics KPI monitoring, stock availability analysis, and sales anomaly detection.
+
+Before analysis, I performed SQL-based data validation activities such as null checks, duplicate validation, referential integrity validation, sales reconciliation, invalid date validation, missing value handling using COALESCE, anomaly detection using statistical methods, and data standardization.
+
+I performed initial data validation and cleaning in SQL for large-scale filtering, joins, duplicate removal, null handling, and business rule checks. Then I used Power Query for final transformation, datatype corrections, formatting, derived columns, and report-ready shaping before loading into Power BI.
+
+Additional transformations were done in Power Query including data type conversion, merges, appends, pivot/unpivot, conditional columns, and query folding optimization.
+
+On the SQL side, I optimized large-volume sales and supply chain datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, subqueries, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
+
+In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, sales growth analysis, inventory turnover ratio, customer retention analysis, demand variance tracking, and anomaly detection metrics, and built interactive dashboards for executives, sales teams, supply chain managers, distributors, and operations teams.”
