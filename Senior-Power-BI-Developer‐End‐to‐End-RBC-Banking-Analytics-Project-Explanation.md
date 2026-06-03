@@ -1442,4 +1442,4 @@ Additional transformations were done in Power Query including data type conversi
 
 On the SQL side, I optimized large-volume sales and supply chain datasets using indexing, partitioning, query tuning, pre-aggregated summary tables, removing unnecessary joins, subqueries, using CTEs, DATE_TRUNC-based aggregations, and implementing incremental load logic.
 
-In Power BI, I created star schema models, advanced DAX measures like running totals, rolling averages, sales growth analysis, inventory turnover ratio, customer retention analysis, demand variance tracking, and anomaly detection metrics, and built interactive dashboards for executives, sales teams, supply chain managers, distributors, and operations teams.”
+In Power BI, I created star schema models, advanced DAX measures and built interactive dashboards for executives, sales teams, supply chain managers, distributors, and operations teams.optimizing report performance, implementing row-level security, troubleshooting refresh issues”
